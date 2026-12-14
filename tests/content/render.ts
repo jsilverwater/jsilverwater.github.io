@@ -12,6 +12,8 @@ import parse from "remark-parse";
 import rehype from "remark-rehype";
 import { unified, type PluggableList } from "unified";
 import { extensions } from "./extensions";
+import type { Root } from "mdast";
+import { inspectProse, type Inspection } from "./inspect";
 
 const codeOptions: RehypeExpressiveCodeOptions = {
   plugins: [pluginLineNumbers()],
@@ -26,18 +28,28 @@ export const rehypePlugins: PluggableList = [
 ];
 
 // Only compile trusted fixtures. No content from the public site or a vault.
-export async function renderFixture(format: "md" | "mdx", source: string) {
+export async function renderFixture(
+  format: "md" | "mdx",
+  source: string,
+  report?: (inspection: Inspection) => void,
+) {
+  const plugins: PluggableList = report
+    ? [
+        () => (tree: Root) => report(inspectProse(tree, source)),
+        ...remarkPlugins,
+      ]
+    : remarkPlugins;
   if (format === "mdx") {
     const { content } = await compileMDX({
       source,
-      options: { mdxOptions: { remarkPlugins, rehypePlugins } },
+      options: { mdxOptions: { remarkPlugins: plugins, rehypePlugins } },
     });
     return renderToStaticMarkup(content);
   }
   return String(
     await unified()
       .use(parse)
-      .use(remarkPlugins)
+      .use(plugins)
       .use(rehype)
       .use(rehypePlugins)
       .use(stringify)

@@ -9,6 +9,7 @@
 title: 군론의 기초
 date: 2026-12-14
 slug: group-theory
+tags: [Algebra, 군론, math/group]
 lang: ko
 description: 군의 정의와 기본 성질에 대한 기록.
 thumbnail: /images/group-theory.png
@@ -17,14 +18,14 @@ thumbnail: /images/group-theory.png
 # 군의 정의
 
 항등원을 $e$로 쓴다.
-
-#Algebra #군론
 ```
 
 - title, date, slug, description은 필수다. lang 기본값은 ko다. thumbnail은 직접 지정하며 생략할 수 있다. 예시 이미지는 포함되어 있지 않다.
 - 확장자에 관계없이 slug는 고유해야 한다. 제목을 바꿔도 기존 링크를 유지하도록 slug 유지를 권장한다. 영문 소문자·숫자·하이픈 제한은 후보이다. 사용하지 않는 YAML 속성은 무시한다.
 - MDX는 직접 작성한 신뢰 가능한 코드만 사용한다. Markdown의 중괄호 등은 MDX에서 다른 의미를 가질 수 있어 확장자만 바꾼 뒤 반드시 컴파일을 확인한다.
-- [Obsidian 공식 태그 문법](https://help.obsidian.md/tags)에 따르면 숫자만 있는 태그는 무효이고 대소문자를 구별하지 않으며 슬래시로 중첩할 수 있다. 블로그의 표시명, YAML tags와 상위 태그 검색 규칙은 예제로 검증한다. 상위 카테고리를 임의 생성하지 않는다.
+- 분류와 태그 검색에는 YAML의 `tags` 목록만 사용한다. `#` 없이 적고, 생략하거나 빈 목록을 주면 태그가 없다. 본문의 `#군론`은 본문 텍스트로 남는다.
+- [Obsidian 태그 문법](https://help.obsidian.md/tags)처럼 대소문자를 구분하지 않는다. 같은 글에 `Algebra`와 `algebra`가 있으면 첫 표기만 남긴다. 숫자만 있는 값과 공백이 있는 값은 피한다.
+- 위 예제는 `#math`와 `#math/group` 검색에 모두 나타난다. `math` 카테고리를 자동 생성하지 않는다.
 - Wikilink를 변환하지 않으며 Obsidian 주석을 별도로 지우지 않는다. 미지원 문법은 출력이 달라질 수 있다. 오류 정책은 [배포 문서](DEPLOYMENT.md)를 따른다.
 
 수정·삭제 시 공개본과 관련 이미지를 검토하고 목록, 상세, 태그, 검색 인덱스가 함께 갱신되는지 정적 빌드에서 확인한다. 이후 사용자가 커밋하고 push하는 발행 흐름은 배포 설정 후 사용할 수 있다.
