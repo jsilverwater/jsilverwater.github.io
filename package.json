@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format:check": "prettier --check src tests *.config.ts *.mjs package.json tsconfig.json",
     "test": "vitest run",
-    "test:e2e": "npm run build && playwright test"
+    "test:e2e": "npm run build && playwright test",
+    "test:export": "node tests/export/prepare.mjs && next build tests/export && playwright test --config tests/export/playwright.config.ts"
   },
   "dependencies": {
     "next": "16.5.1",

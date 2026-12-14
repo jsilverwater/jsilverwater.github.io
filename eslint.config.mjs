@@ -6,9 +6,10 @@ export default defineConfig([
   ...nextVitals,
   ...nextTypescript,
   globalIgnores([
-    ".next/**",
-    "out/**",
-    "next-env.d.ts",
+    "**/.next/**",
+    "**/out/**",
+    "**/next-env.d.ts",
+    "tests/export/public/generated/**",
     "playwright-report/**",
     "test-results/**",
   ]),

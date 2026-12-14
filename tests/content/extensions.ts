@@ -52,8 +52,13 @@ export function extensions() {
       if (node.lang !== "mermaid" || !parent || index === undefined) return;
       parent.children[index] = {
         type: "paragraph",
-        data: { hName: "pre", hProperties: { className: ["mermaid"] } },
-        children: [{ type: "text", value: node.value }],
+        // Paragraph conversion trims indentation after newlines. Keep the code verbatim.
+        data: {
+          hName: "pre",
+          hProperties: { className: ["mermaid"] },
+          hChildren: [{ type: "text", value: node.value }],
+        },
+        children: [],
       };
     });
   };

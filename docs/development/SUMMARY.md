@@ -7,6 +7,7 @@
 3. [2단계 콘텐츠 실험](#2단계-콘텐츠-실험)
    - [태그 분류와 상위 검색](#태그-분류와-상위-검색)
    - [콜아웃과 문법 경고](#콜아웃과-문법-경고)
+   - [MDX와 Mermaid 정적 빌드 비교](#mdx와-mermaid-정적-빌드-비교)
 4. [개발 용어집](#개발-용어집)
 5. [학습 기록 양식](#학습-기록-양식)
 
@@ -68,7 +69,7 @@ F-01·03·10~13·15 관련 실험이다. 설치한 도구는 개발 의존성으
 
 1. 코드 펜스의 첫 줄에서 bash는 언어, 그 뒤는 부가 옵션이다. [렌더러](../../tests/content/render.ts)는 Markdown을 remark-parse로 읽어 remark-rehype로 HTML 트리로 바꾼다. MDX는 next-mdx-remote/rsc의 compileMDX가 React 요소를 만들고 renderToStaticMarkup이 HTML로 출력한다. 신뢰하는 예제만 컴파일한다.
 2. 두 경로에 공통 플러그인을 전달한다. [줄 번호 플러그인](https://expressive-code.com/plugins/line-numbers/)을 등록하고 showLineNumbers 기본값을 false로 두면 옵션이 있는 블록에만 번호가 붙는다. Expressive Code는 제목과 강조할 줄을 해석하고 Shiki가 코드의 부분별 색상을 지정한다.
-3. [단위 테스트](../../tests/unit/render.test.ts)는 HTML의 언어, 터미널 프레임, 제목, 번호, 강조된 행을 확인한다. @mdx-js/mdx의 evaluate를 직접 호출한 결과도 같은 기준으로 검사한다. 두 MDX 경로 모두 이 예제를 처리했다. 상호작용과 Next.js 페이지 통합은 추가 검증이 필요하다.
+3. [단위 테스트](../../tests/unit/render.test.ts)는 HTML의 언어, 터미널 프레임, 제목, 번호, 강조된 행을 확인한다. @mdx-js/mdx의 evaluate를 직접 호출한 결과도 같은 기준으로 검사한다. 두 MDX 경로 모두 이 예제를 처리했다. 아래 정적 빌드 비교에서는 Next.js 페이지에서 상호작용도 확인했다.
 4. [브라우저 검사](../../tests/e2e/code.spec.ts)는 렌더링한 HTML을 Chromium에 직접 넣어 표시된 텍스트, 실제 토큰 색상과 행별 배경색을 읽는다. 생성된 클래스가 있어도 CSS가 적용되지 않으면 실패한다. 데스크톱 라이트와 모바일 다크에서 각각 실행한다.
 
 예를 들어 아래 첫 줄은 제목, 줄 번호, 첫 행과 3~4행 강조를 함께 요청한다.
@@ -120,9 +121,30 @@ return value === key || value.startsWith(key + "/");
 
 [콜아웃 변환](../../tests/content/extensions.ts)은 인용문의 첫 줄을 읽는다. `[!FAQ]-`는 닫힌 details, `[!tip]+`는 열린 details로 바꾸고 제목은 summary에 넣는다. 브라우저가 기본적으로 지원하는 요소라 열림 상태를 React로 별도 관리할 필요가 없다. [중첩 예제](../../tests/e2e/callouts.spec.ts)는 키보드로 부모를 열고 자식을 클릭해 닫아도 부모 본문이 보이는지 확인한다.
 
-Mermaid는 pre에 원문을 보존해 Shiki 처리와 분리한다. [브라우저 검사](../../tests/e2e/diagram.spec.ts)에서는 기본 수식과 두 노드의 SVG 생성을 확인했다. KaTeX 글꼴 배포와 Mermaid 테마 실시간 변경, 빌드 시 생성은 미검증이다.
+Mermaid는 pre에 원문을 보존해 Shiki 처리와 분리한다. [브라우저 검사](../../tests/e2e/diagram.spec.ts)에서는 기본 수식과 두 노드의 SVG 생성을 확인했다.
 
 [문법 검사](../../tests/unit/inspect.test.ts)는 텍스트 노드의 원본 위치로 돌아가 Wikilink와 임베드의 종류 및 본문 행 번호를 수집한다. 코드, 수식, 이스케이프한 예시는 건너뛴다. 예제는 그대로 렌더링하며 실제 빌드 로그와 연결하는 작업은 남아 있다.
+
+### MDX와 Mermaid 정적 빌드 비교
+
+**글을 쓰는 사람에게 어떤 차이가 있을까?** 두 방식 모두 글에 `<Counter />`를 적으면 미리 등록한 버튼을 보여 준다. `next-mdx-remote/rsc`는 글과 컴포넌트 목록을 받아 페이지에 넣을 React 요소를 돌려준다. `@mdx-js/mdx`를 직접 쓰면 개발자가 React 실행 환경을 넘기고 반환된 컴포넌트에 버튼 목록을 연결한다.
+
+글 안에서 직접 계산할 때는 차이가 있다. [기본 설정 비교](../../tests/unit/render.test.ts)에서 `합계: {1 + 2}`를 넣었을 때 next-mdx-remote 6.0.0은 중괄호 식을 생략해 ‘합계: ’만 남겼고 @mdx-js/mdx 3.1.1은 ‘합계: 3’을 출력했다. 이 예시는 JavaScript 표현식이다. LaTeX를 표시하는 `$x^2$`는 두 경로 모두 KaTeX가 처리했다.
+
+프로젝트 루트에서 `npm.cmd run test:export`를 실행한다. 같은 글을 두 가지 방식으로 컴파일하고 각 방식에서 두 가지 그림 생성 시점을 비교한다. 모든 실험 파일은 tests/export/ 아래에 있다. 기존 홈과 게시용 out/에는 실험 페이지를 추가하지 않는다.
+
+1. [준비 스크립트](../../tests/export/prepare.mjs)가 Playwright로 Chromium을 열어 같은 흐름도를 라이트와 다크 SVG로 저장한다. 브라우저 생성 방식의 비교를 위해 설치된 Mermaid 스크립트도 복사한다.
+2. [실험 페이지](../../tests/export/app/[variant]/page.tsx)의 generateStaticParams가 네 경로를 열거한다. remote는 로컬 문자열을 next-mdx-remote/rsc의 compileMDX에 전달한다. direct는 @mdx-js/mdx의 evaluate에 React JSX 실행 환경을 직접 전달한다. 두 경로 모두 [공통 플러그인](../../tests/content/plugins.ts)을 사용하며 외부 글은 읽지 않는다.
+3. static은 picture와 source를 사용한다. 시스템 테마에 따라 브라우저가 SVG를 고르므로 JavaScript가 꺼져도 그림이 남는다. live는 [클라이언트 컴포넌트](../../tests/export/app/widgets.tsx)가 Mermaid를 로드하고 그림을 그린다. 테마가 바뀌면 다시 그리며 이전 요청이 늦게 끝나도 최신 그림을 덮어쓰지 않도록 순번을 비교한다.
+4. [비교 테스트](../../tests/export/comparison.spec.ts)는 HTML의 한글 제목과 수식, 코드 제목과 추가·삭제 행, 접힌 콜아웃, 클릭 후 숫자가 증가하는 버튼을 확인한다. 테마를 바꾼 뒤 이미지 주소와 그림의 스크린샷이 모두 바뀌는지 확인한다.
+
+**실험에서 발견한 문제**
+
+- Markdown 문단 처리 중 줄 앞 공백이 사라졌다. [변환 코드](../../tests/content/extensions.ts)에서 원래 코드 문자열을 HTML 트리의 텍스트 노드로 직접 넘기고 단위 테스트로 들여쓰기와 특수문자를 검사한다.
+- 정적 HTML에 버튼이 먼저 보이더라도 React가 이벤트를 연결하기 전에는 클릭이 동작하지 않을 수 있다. 이 연결 과정을 하이드레이션이라고 부른다. 예제는 연결 전까지 버튼을 비활성화한다.
+- 일부 브라우저에서 버튼이 계속 비활성화됐다. 요청 로그에 CSS와 JavaScript 연결 거절이 나타났고 [로컬 서버](../../tests/export/serve.py)의 대기열을 5에서 128로 늘린 뒤 다시 확인했다.
+
+이 예제에서 SVG 파일은 각각 10,356바이트와 10,839바이트이고 Mermaid 스크립트는 5,757,583바이트다. 압축 전 파일 크기이며 네트워크 전송 시간이나 모든 그림의 크기를 뜻하지 않는다. 스크립트는 여러 그림에서 재사용할 수 있다. SVG 방식은 그림마다 파일을 생성해야 하며 빌드 환경에 Chromium이 필요하다. 이번 실험 범위는 한 페이지에 흐름도 하나와 시스템 테마 전환까지다. 사용자가 저장한 테마와의 연동, 실제 호스팅에서의 빌드 비용은 별도 확인한다.
 
 ## 개발 용어집
 

@@ -1,0 +1,4 @@
+tests/export/.next/
+tests/export/out/
+tests/export/public/generated/
+tests/export/next-env.d.ts

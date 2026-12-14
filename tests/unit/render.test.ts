@@ -47,6 +47,13 @@ function verifyCode(html: string) {
 }
 
 describe.each(["md", "mdx"] as const)("%s", (format) => {
+  test("keeps Mermaid indentation and escapes label text", async () => {
+    const source = "graph LR\n  A[Input & Output] --> B";
+    const html = await renderFixture(format, "```mermaid\n" + source + "\n```");
+    expect(html).toMatch(
+      /<pre class="mermaid">graph LR\n  A\[Input &(?:amp|#x26); Output\] --(?:>|&gt;) B<\/pre>/,
+    );
+  });
   test("keeps each fence's language, title, line numbers and selected ranges independent", async () => {
     verifyCode(await renderFixture(format, codeFixture));
   });
@@ -72,4 +79,16 @@ test("direct MDX compilation handles the same code fences", async () => {
 
 test("malformed MDX fails compilation", async () => {
   await expect(renderFixture("mdx", "<Unclosed>")).rejects.toThrow();
+});
+
+test("MDX compilers differ on inline JavaScript expressions by default", async () => {
+  const source = "합계: {1 + 2}";
+  const remote = await renderFixture("mdx", source);
+  const { default: Direct } = await evaluate(source, {
+    ...runtime,
+    remarkPlugins,
+    rehypePlugins,
+  });
+  expect(remote).toBe("<p>합계: </p>");
+  expect(renderToStaticMarkup(Direct({}))).toBe("<p>합계: 3</p>");
 });
