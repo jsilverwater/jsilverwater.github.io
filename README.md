@@ -6,6 +6,8 @@
 
 ## 로컬에서 시작하기
 
+현재 작업 폴더에서는 브라우저로 `playwright-report/search/gallery.html`을 열면 페이지와 화면 너비, 테마를 선택할 수 있다. `playwright-report/search/index.html`은 검색 방식과 분류 화면을 비교한다. 이 파일들은 Git에 포함되지 않는다. [비교 재현 방법](docs/TESTING.md#검색-비교)에 따라 다시 생성한다.
+
 프로젝트 루트의 Windows PowerShell에서 아래 명령으로 도구와 현재 브랜치를 확인한다.
 
 ```powershell

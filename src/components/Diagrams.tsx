@@ -7,8 +7,9 @@ export function Diagrams() {
   useEffect(() => {
     if (!ready) return;
     const mermaid = (
-      window as Window & { mermaid: typeof import("mermaid").default }
+      window as Window & { mermaid?: typeof import("mermaid").default }
     ).mermaid;
+    if (!mermaid) return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const root = document.documentElement;
     const items = Array.from(

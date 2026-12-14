@@ -8,11 +8,13 @@
     "prebuild": "node scripts/prepare.mjs",
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
+    "postbuild": "node scripts/verify-export.mjs",
     "preview": "python -m http.server 4173 --bind 127.0.0.1 --directory out",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "format:check": "prettier --check src tests scripts *.config.ts *.mjs package.json tsconfig.json",
     "test": "vitest run",
+    "test:rebuild": "node scripts/check-rebuild.mjs",
     "test:e2e": "npm run build && playwright test",
     "review:search": "node scripts/review-search.mjs && playwright test --config tests/search/playwright.config.ts",
     "test:export": "node tests/export/prepare.mjs && next build tests/export && playwright test --config tests/export/playwright.config.ts"

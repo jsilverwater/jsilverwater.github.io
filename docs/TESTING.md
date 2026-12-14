@@ -116,3 +116,12 @@ npm.cmd run review:search
 ```
 
 playwright-report/search/index.html은 로컬에서 직접 열 수 있다. 화면 파일은 같은 폴더에 둔다. out/pagefind는 비교 전용이며 일반 빌드로 out을 다시 만들면 비교 명령을 다시 실행한다. 임시 설치는 npm ci 이후 다시 필요할 수 있다.
+
+## 통합 검증
+
+2026-12-15 Windows 로컬에서 단위 70건, Chromium 앱 검사 46건, 검색 비교와 갤러리 검사 2건이 통과했다. 재빌드 6가지 시나리오도 예상한 성공 또는 실패를 확인했다. 타입 검사, ESLint와 Prettier를 통과했다. Linux CI와 실제 모바일 기기는 미검증이다.
+
+- `npm.cmd run test:rebuild`는 playwright-report/rebuild-로 시작하는 새 실험 폴더에서 앱 소스와 합성 글로 Next.js를 반복 빌드한다. 로그와 산출물은 그 폴더에 남는다. 일반 준비 스크립트와 그림 생성은 실제 앱 검사에서 실행한다.
+- [재빌드 검사](../scripts/check-rebuild.mjs)는 글 추가·수정·제거 후 옛 태그와 이전 주소가 남지 않는지, Wikilink 경고가 있는지 확인한다. 누락된 이미지의 두 정책을 각각 실행한다. 잘못된 MDX는 해당 파일을 명시하고 빌드가 실패해야 통과한다. 글이 없으면 빈 목록과 인덱스를 만들고 내부 임시 경로도 산출물에서 제외해야 한다.
+- `npm.cmd run test:e2e -- --workers=2`는 앱을 빌드하고 로컬 Chromium에서 검사한다. [추가 시나리오](../tests/e2e/integration.spec.ts)는 320px와 768px에서 8개 경로의 가로 넘침과 검색창, 조합 이벤트와 색인 요청 재시도를 검사한다. 실제 모바일 키보드와 운영체제의 입력기는 별도 확인이 필요하다.
+- 위 검색 비교 명령은 [갤러리 검사](../tests/search/gallery.spec.ts)도 실행한다. playwright-report/search/gallery.html에서 홈, 목록, 분류, 수식과 그림, 코드와 흐름도, 검색 화면을 390px·768px·1440px 및 두 테마로 볼 수 있다. 브라우저 창보다 큰 캡처는 축소 표시한다.

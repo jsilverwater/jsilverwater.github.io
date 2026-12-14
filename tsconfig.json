@@ -26,5 +26,11 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "out", "tests/export/.next", "tests/export/out"]
+  "exclude": [
+    "playwright-report",
+    "node_modules",
+    "out",
+    "tests/export/.next",
+    "tests/export/out"
+  ]
 }

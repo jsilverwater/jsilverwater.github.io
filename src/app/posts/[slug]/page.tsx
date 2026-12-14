@@ -8,7 +8,9 @@ import { getPosts } from "../../../lib/content/posts";
 import { PostDate, Tags } from "../../../components/PostGrid";
 
 export function generateStaticParams() {
-  return getPosts().map(({ slug }) => ({ slug }));
+  const paths = getPosts().map(({ slug }) => ({ slug }));
+  // Static export requires a path. This invalid slug reaches notFound().
+  return paths.length ? paths : [{ slug: "_empty" }];
 }
 
 type Props = { params: Promise<{ slug: string }> };
