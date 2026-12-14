@@ -91,6 +91,23 @@ test("header controls fit narrow and intermediate widths", async ({ page }) => {
     await expect(page.locator(".brand span")).toBeVisible();
     await expect(page.locator(".brand svg")).toBeVisible({ visible: !mobile });
     if (mobile) {
+      const spacing = await page.evaluate(() => {
+        const title = document.querySelector(".brand")!.getBoundingClientRect();
+        const search = document
+          .querySelector(".search")!
+          .getBoundingClientRect();
+        const toggle = document
+          .querySelector(".theme-toggle")!
+          .getBoundingClientRect();
+        return {
+          left: search.left - title.right,
+          right: toggle.left - search.right,
+          width: search.width,
+        };
+      });
+      expect(spacing.left).toBeGreaterThan(0);
+      expect(spacing.left).toBeCloseTo(spacing.right, 1);
+      expect(spacing.width).toBeLessThanOrEqual(width * 0.32);
       await page.getByRole("button", { name: "Menu" }).click();
       const menu = page.locator("#mobile-links");
       await expect(menu).toBeVisible();
@@ -101,7 +118,8 @@ test("header controls fit narrow and intermediate widths", async ({ page }) => {
             header.getBoundingClientRect().bottom -
             parseFloat(getComputedStyle(header).borderBottomWidth),
         );
-      expect((await menu.boundingBox())?.y).toBe(line);
+      expect(await menu.boundingBox()).toMatchObject({ x: 0, y: line, width });
+      await expect(menu).toHaveCSS("border-radius", "0px");
       await page.keyboard.press("Escape");
       await expect(menu).toBeHidden();
     }

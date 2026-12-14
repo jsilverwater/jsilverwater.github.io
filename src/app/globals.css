@@ -176,13 +176,14 @@ nav a:hover {
   #mobile-links:popover-open {
     display: grid;
     position: absolute;
-    inset: 64px auto auto 8px;
+    inset: 64px 0 auto;
     top: anchor(--masthead bottom);
+    width: auto;
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: 0 0 0.75rem 0.75rem;
+    border-block: 1px solid var(--line);
+    border-radius: 0;
     padding: 0.25rem;
     box-shadow: 0 12px 32px #0002;
   }
@@ -194,7 +195,8 @@ nav a:hover {
     background: var(--line);
   }
   .search {
-    width: min(100%, 44vw, 14rem);
+    justify-self: center;
+    width: min(80%, 31vw, 11rem);
     min-width: 0;
     padding-inline: 6px;
     gap: 4px;
