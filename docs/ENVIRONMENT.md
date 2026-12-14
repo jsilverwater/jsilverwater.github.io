@@ -11,7 +11,11 @@
 | 편집기 및 CLI | code.cmd 발견. gh, vercel, winget은 점검 세션 PATH에서 미발견 | 초기 로컬 작업에 추가 CLI 설치 불필요 |
 | 브라우저 테스트 | [Playwright 시스템 요구사항](https://playwright.dev/docs/intro#system-requirements)에서 Windows 데스크톱은 11 이상 | 사용자 결정에 따라 Linux GitHub Actions를 기준으로 하고 Windows 로컬도 시도 |
 
-## 승인 후 준비 순서
+## 1단계 재점검
+
+설치 시점에 npm.cmd는 11.16.0으로 확인됐다. Python 3.14.4를 미리보기용으로 사용한다. Chromium Headless Shell을 설치하고 Windows에서 브라우저 테스트 2건을 통과했다. [명령과 실행 결과](development/SETUP.md)를 참고한다. Linux CI는 아직 연결하지 않았다.
+
+## 환경 구성 순서
 
 1. 기존 문서를 보존하며 Next.js App Router, React, TypeScript, Tailwind CSS 및 품질 도구 버전 후보와 호환 범위를 검토한다. 주요 의존성 승인 후 프로젝트 로컬에 설치하고 package-lock.json을 추적한다.
 2. 개발 서버, 타입 검사, ESLint, Prettier, Vitest, Playwright 및 정적 빌드 스크립트를 정의한다. 새 작업 환경에서 npm.cmd ci로 재현성을 확인한다.

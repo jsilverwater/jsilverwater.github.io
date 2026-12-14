@@ -1,6 +1,6 @@
 # 정적 사이트의 구조
 
-아래는 계획이다. 현재 구현된 모듈은 없다. Next.js App Router, React, TypeScript, Tailwind CSS와 CSS Variables로 구성한다. 요청 시 실행하는 애플리케이션 서버나 DB는 두지 않는다.
+현재 src/app의 루트 레이아웃과 임시 홈, 정적 출력 설정을 구현했다. 아래 콘텐츠 처리와 검색 흐름은 계획이다. Next.js App Router, React, TypeScript, Tailwind CSS와 CSS Variables로 구성한다. 요청 시 실행하는 애플리케이션 서버나 DB는 두지 않는다.
 
 ## 빌드에서 브라우저까지
 

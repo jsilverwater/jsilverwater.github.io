@@ -2,7 +2,7 @@
 
 공개할 학술 기록과 일상 글을 직접 선별해 정적 사이트로 발행하고, 만드는 과정을 개발 학습 자료로 남긴다. 블로그 이름과 로고는 미정이다.
 
-현재는 **0단계 문서 준비** 상태다. [통합 명세서 v1.0](BLOG_SPEC_v1.0.md)이 요구사항의 기준이며 이후 승인 내역은 [결정 기록](docs/DECISIONS.md)에 남긴다. 앱, 패키지 설정, 원격 저장소 및 배포 환경은 아직 없다.
+현재는 **1단계 초기 설정** 상태다. 홈에는 정적 출력 확인용 임시 화면이 있다. [통합 명세서 v1.0](BLOG_SPEC_v1.0.md)이 요구사항의 기준이며 이후 승인 내역은 [결정 기록](docs/DECISIONS.md)에 남긴다. 원격 저장소와 배포 환경은 아직 연결하지 않았다.
 
 ## 로컬에서 시작하기
 
@@ -17,7 +17,26 @@ git status --short --branch
 
 이 환경에서는 PowerShell이 npm.ps1 실행을 제한한다. 실행 정책을 바꾸지 않고 npm.cmd와 npx.cmd를 사용한다. [환경 점검](docs/ENVIRONMENT.md)에 확인한 버전과 준비 순서를 기록했다.
 
-1단계 승인 후 실제 스크립트와 잠금 파일을 추가하면서 설치, 개발 서버 실행, 빌드 명령을 이곳에 기록한다. 현재는 실행할 package.json이 없다. 향후 검색은 인덱싱한 out/을 HTTP로 제공해 검증한다.
+새 작업 폴더에서는 Node.js 24와 npm을 준비하고 다음을 실행한다. 현재 작업 폴더에는 이미 설치했다.
+
+```powershell
+npm.cmd ci
+npx.cmd playwright install chromium --only-shell
+```
+
+`npm.cmd run dev`로 시작한 뒤 [개발 화면](http://127.0.0.1:3000)을 연다. 터미널에서 Ctrl+C로 종료한다.
+
+| 명령 | 목적 |
+| --- | --- |
+| npm.cmd run typecheck | 경로 타입 생성 및 TypeScript 검사 |
+| npm.cmd run lint | ESLint 검사 |
+| npm.cmd run format:check | Prettier 형식 검사 |
+| npm.cmd test | Vitest 단위 테스트 |
+| npm.cmd run build | out/에 정적 사이트 생성 |
+| npm.cmd run preview | 빌드된 파일을 http://127.0.0.1:4173 에서 확인 |
+| npm.cmd run test:e2e | 다시 빌드하고 임시 HTTP 서버에서 Chromium 검사 |
+
+미리보기와 브라우저 테스트에는 python 명령으로 실행 가능한 Python 3가 필요하다. 두 명령은 4173 포트를 공유하므로 미리보기를 종료한 뒤 테스트한다. [초기 설정 학습 기록](docs/development/SETUP.md)에서 각 파일의 역할을 확인할 수 있다.
 
 ## 문서 길잡이
 
