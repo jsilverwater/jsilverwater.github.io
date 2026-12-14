@@ -1,15 +1,12 @@
 import { expect, test } from "vitest";
-import { nextTheme } from "../../src/lib/theme";
+import { readTheme } from "../../src/lib/theme";
 
 test.each([
-  [undefined, true, "light"],
-  [undefined, false, "dark"],
-  ["invalid", true, "light"],
-  ["light", true, "dark"],
-  ["dark", false, "light"],
-] as const)(
-  "toggles choice %s with system dark %s",
-  (choice, system, expected) => {
-    expect(nextTheme(choice, system)).toBe(expected);
-  },
-);
+  [undefined, "browser"],
+  ["browser", "browser"],
+  ["invalid", "browser"],
+  ["light", "light"],
+  ["dark", "dark"],
+] as const)("reads %s as %s", (value, expected) => {
+  expect(readTheme(value)).toBe(expected);
+});

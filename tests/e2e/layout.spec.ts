@@ -43,27 +43,56 @@ test("links and shared layout survive direct requests", async ({
   expect(errors).toEqual([]);
 });
 
-test("system changes until a choice is made, then saved choice wins", async ({
+test("theme choices persist and browser settings resume live changes", async ({
   page,
-}) => {
+}, info) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   const body = page.locator("body");
-  const toggle = page.getByRole("button", { name: "Toggle color theme" });
+  const toggle = page.getByRole("button", { name: "Color theme" });
   const dark = "rgb(23, 23, 23)";
   const light = "rgb(250, 250, 249)";
   await expect(body).toHaveCSS("background-color", dark);
   await page.emulateMedia({ colorScheme: "light" });
   await expect(body).toHaveCSS("background-color", light);
   await toggle.click();
+  const browser = page.getByRole("button", { name: "Browser settings" });
+  await expect(browser).toHaveAttribute("aria-pressed", "true");
+  await page.screenshot({
+    path: "test-results/theme-" + info.project.name + ".png",
+  });
+  await page.getByRole("button", { name: "Dark" }).click();
+  await expect(browser).toBeHidden();
   await expect(body).toHaveCSS("background-color", dark);
   await page.reload();
   await expect(body).toHaveCSS("background-color", dark);
   await toggle.press("Enter");
+  await expect(page.getByRole("button", { name: "Dark" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Light" })).toBeFocused();
+  await page.keyboard.press("Enter");
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(body).toHaveCSS("background-color", light);
   await page.reload();
   await expect(body).toHaveCSS("background-color", light);
+  await toggle.click();
+  await expect(page.getByRole("button", { name: "Light" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await browser.click();
+  await expect(body).toHaveCSS("background-color", dark);
+  await page.reload();
+  await expect(body).toHaveCSS("background-color", dark);
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(body).toHaveCSS("background-color", light);
+  await toggle.click();
+  await expect(browser).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Escape");
+  await expect(browser).toBeHidden();
 });
 
 test("blocked storage still allows a theme change", async ({ page }) => {
@@ -75,11 +104,9 @@ test("blocked storage still allows a theme change", async ({ page }) => {
     }),
   );
   await page.goto("/");
-  await page.getByRole("button", { name: "Toggle color theme" }).click();
-  await expect(page.locator("html")).toHaveAttribute(
-    "data-theme",
-    /light|dark/,
-  );
+  await page.getByRole("button", { name: "Color theme" }).click();
+  await page.getByRole("button", { name: "Dark" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
 test("header controls fit narrow and intermediate widths", async ({ page }) => {
@@ -96,17 +123,17 @@ test("header controls fit narrow and intermediate widths", async ({ page }) => {
         const search = document
           .querySelector(".search")!
           .getBoundingClientRect();
-        const toggle = document
-          .querySelector(".theme-toggle")!
+        const icon = document
+          .querySelector(".theme-toggle .monitor")!
           .getBoundingClientRect();
         return {
           left: search.left - title.right,
-          right: toggle.left - search.right,
+          right: icon.left - search.right,
           width: search.width,
         };
       });
       expect(spacing.left).toBeGreaterThan(0);
-      expect(spacing.left).toBeCloseTo(spacing.right, 1);
+      expect(Math.abs(spacing.left - spacing.right)).toBeLessThan(1);
       expect(spacing.width).toBeLessThanOrEqual(width * 0.32);
       await page.getByRole("button", { name: "Menu" }).click();
       const menu = page.locator("#mobile-links");

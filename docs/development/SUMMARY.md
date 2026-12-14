@@ -202,14 +202,14 @@ Mermaid는 pre에 원문을 보존해 Shiki 처리와 분리한다. [브라우�
 
 헤더 안쪽의 .masthead가 끝나는 지점에서 헤더 하단 테두리가 시작된다. CSS의 anchor-name으로 이 영역을 지정하고 메뉴의 top을 anchor(--masthead bottom)에 연결했다. 이를 지원하지 않는 환경을 위해 기본 버튼 높이 44px에 위아래 여백 10px씩을 더한 64px을 먼저 지정했다. 브라우저 테스트는 헤더의 실제 하단 좌표에서 테두리 두께를 뺀 값과 메뉴 상단 좌표를 비교한다.
 
-검색창의 열과 검색창 자체는 너비가 다르다. 열은 남은 공간을 채우고, 검색창은 열 너비의 80%, 화면 너비의 31%, 11rem 중 가장 작은 값으로 제한한다. justify-self: center를 적용하면 남는 공간이 양쪽에 똑같이 배분된다. 펼친 메뉴는 좌우 위치를 0으로 두고 width를 auto로 지정해 화면 양끝까지 채운다.
+검색창의 열과 검색창 자체는 너비가 다르다. 열은 남은 공간을 채우고, 검색창은 열 너비의 80%, 화면 너비의 31%, 11rem 중 가장 작은 값으로 제한한다. justify-self: center를 적용하면 남는 공간이 양쪽에 똑같이 배분된다. 하지만 44px 버튼 안에 있는 모니터 그림은 버튼보다 약 13px 안쪽에서 시작한다. 검색창을 6.5px 오른쪽으로 옮기면 왼쪽 간격은 그만큼 늘고 오른쪽은 줄어 두 간격이 맞는다. 버튼의 클릭 영역은 그대로 유지한다. 펼친 메뉴는 좌우 위치를 0으로 두고 width를 auto로 지정해 화면 양끝까지 채운다.
 
 ### 시스템은 다크인데 화면은 왜 밝을까
 
 1. 처음 방문하면 CSS의 color-scheme과 light-dark()가 시스템 설정에 맞는 색을 선택한다.
 2. 사용자가 밝은 테마를 선택하면 [전환 버튼](../../src/components/ThemeToggle.tsx)이 html 요소에 data-theme="light"를 쓰고 localStorage에 blog.theme 값을 저장한다. 저장이 차단돼도 현재 문서에는 속성이 남는다.
 3. 새 문서를 열면 head의 [초기화 스크립트](../../src/lib/theme.ts)가 저장된 light 또는 dark만 복원한다. React가 이벤트를 연결하기 전에 html 속성이 달라질 수 있어 이 요소에만 suppressHydrationWarning을 적용했다.
-4. 개발자 도구에서 blog.theme 항목을 지우고 새로고침하면 다시 시스템 설정을 따른다. [단위 검사](../../tests/unit/theme.test.ts)는 다음 선택값을, [브라우저 검사](../../tests/e2e/layout.spec.ts)는 실제 배경색과 저장 후 재방문을 확인한다.
+4. Browser settings를 선택하면 applyTheme이 data-theme과 blog.theme을 삭제한다. 이때부터 CSS가 브라우저의 색상 설정을 실시간으로 따른다. 메뉴를 열면 readTheme이 현재 속성을 읽고 선택한 항목에 체크 표시와 aria-pressed를 적용한다. [단위 검사](../../tests/unit/theme.test.ts)는 저장된 값과 기본값의 해석을, [브라우저 검사](../../tests/e2e/layout.spec.ts)는 실제 배경색과 저장 후 재방문을 확인한다.
 
 ### 빌드가 성공해도 링크를 눌러 보는 이유
 
