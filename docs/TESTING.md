@@ -1,6 +1,6 @@
 # 테스트 계획
 
-아래 표는 기대 결과다. 1단계 실행 결과는 [초기 설정 학습 기록](development/SETUP.md)에 따로 기록한다. 콘텐츠 예제는 공개 가능한 합성 데이터로 만든다.
+아래 표는 기대 결과다. 1단계 실행 결과는 [초기 설정 학습 기록](development/SUMMARY.md#1단계-초기-설정)에 따로 기록한다. 콘텐츠 예제는 공개 가능한 합성 데이터로 만든다.
 
 | ID | 방법과 입력 | 기대 결과 |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ git config --global user.email "author@example.com"
 
 ```
 
-[플러그인 안내](https://community.obsidian.md/plugins/shiki-highlighter)를 바탕으로 [7개 입력](../tests/content/code.ts)을 검사했다. 아래 결과는 Windows Chromium의 1440px 라이트와 390px 다크에서 MD와 MDX 모두 동일했다.
+[플러그인 안내](https://community.obsidian.md/plugins/shiki-highlighter)를 바탕으로 [11개 입력](../tests/content/code.ts)을 검사했다. 아래 결과는 Windows Chromium의 1440px 라이트와 390px 다크에서 MD와 MDX 모두 동일했다.
 
 | bash 뒤에 붙인 옵션 | 확인한 결과 |
 | --- | --- |
@@ -36,8 +36,12 @@ git config --global user.email "author@example.com"
 | `{5-10}` | 5~10행만 강조 |
 | `{1, 5-10}` | 1행과 5~10행만 강조 |
 | `showLineNumbers title="Title here" {1, 5-10}` | 1~11행 번호와 제목 표시. 2~4행과 11행은 일반 배경 유지 |
+| `ins={1}` | 1행만 추가 표시 |
+| `del={5-10}` | 5~10행만 삭제 표시 |
+| `ins={1} del={5-10}` | 추가 행은 녹색 계열, 삭제 행은 빨간색 계열로 구분 |
+| `showLineNumbers title="Title here" {2} ins={3-5} del={8}` | 제목과 번호 유지. 2행 일반 강조, 3~5행 추가, 8행 삭제, 나머지는 기본 배경 |
 
-Bash 언어 속성과 터미널 프레임을 확인했다. 별도 터미널 이름 표시는 미검증이다. [학습 기록](development/CONTENT-TRIAL.md)에서 실제 사이트와 분리한 실험 범위를 확인할 수 있다.
+Bash 언어 속성과 터미널 프레임을 확인했다. 별도 터미널 이름 표시는 미검증이다. [학습 기록](development/SUMMARY.md#2단계-콘텐츠-실험)에서 실제 사이트와 분리한 실험 범위를 확인할 수 있다.
 
 2026-12-14 로컬 회귀 검사에서 Vitest 16건과 Playwright 10건이 통과했다. 날짜 자동 보정 현상 재현 1건이 포함돼 있다. Linux CI는 미실행이다.
 

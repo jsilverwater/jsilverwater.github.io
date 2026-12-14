@@ -11,8 +11,9 @@
 - D04 — 1단계 및 로컬 설치 승인. Next.js 16.5.1, React·React DOM 19.3.1, Tailwind CSS 4.3.5, TypeScript 6.0.3, ESLint 9.39.5, Prettier 3.10.3, Vitest 5.1.2, Playwright 1.66.0과 테스트용 Chromium을 사용한다. eslint-config-next의 TypeScript 범위는 6.1 미만이고 eslint-plugin-react 7.37.5의 ESLint 범위는 9까지다. npm이 ESLint 9 지원 종료를 경고했다. 플러그인의 10 지원을 확인한 뒤 함께 갱신한다.
 - D05 — 사용자 제공 Obsidian 플러그인 정보는 Shiki Highlighter v0.8.1이다. [Bash 예제](TESTING.md)를 2단계 검증에 사용한다. 웹용 Shiki 버전과 구분한다.
 
-- D06 — 2단계 로컬 검증 의존성을 승인받았다. [검증 결과](development/CONTENT-TRIAL.md)는 최종 MDX 방식과 Mermaid 실행 시점의 결정 자료로 사용한다.
+- D06 — 2단계 로컬 검증 의존성을 승인받았다. [검증 결과](development/SUMMARY.md#2단계-콘텐츠-실험)는 최종 MDX 방식과 Mermaid 실행 시점의 결정 자료로 사용한다.
 - D07 — 날짜 파서 변경은 사용자 요청으로 보류했다. gray-matter 기본 파서가 따옴표 없는 2026-02-30을 3월 2일로 보정하는 현상을 재현했다. js-yaml을 직접 의존성으로 추가하지 않았다. 정식 로더에서 잘못된 날짜 차단을 입증해야 한다.
+- D08 — 사용자 요청으로 학습 자료를 [SUMMARY.md](development/SUMMARY.md) 한 파일에 통합했다. 명세 8절의 학습 문서 분리 제안보다 이 결정을 우선한다. 테스트는 직접 작성한 합성 예제와 대화에서 제공된 익명화 예제를 사용하며 개인 Vault를 참조하지 않는다.
 
 ## 검토 결과와 결정 시점
 

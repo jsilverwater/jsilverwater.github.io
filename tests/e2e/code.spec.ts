@@ -31,11 +31,38 @@ for (const format of ["md", "mdx"] as const) {
       const colors = await lines.evaluateAll((rows) =>
         rows.map((row) => getComputedStyle(row).backgroundColor),
       );
-      const normal = colors[sample.highlighted.includes(1) ? 1 : 0];
-      expect(
-        colors.flatMap((color, index) => (color === normal ? [] : [index + 1])),
-        sample.meta,
-      ).toEqual(sample.highlighted);
+      const { highlighted, inserted = [], deleted = [] } = sample;
+      const groups = [highlighted, inserted, deleted];
+      const normal = colors.find(
+        (_, index) => !groups.some((group) => group.includes(index + 1)),
+      );
+      expect(normal, sample.meta).toBeDefined();
+      const selectedColors = new Set([normal]);
+      for (const group of groups) {
+        if (!group.length) continue;
+        const background = colors[group[0] - 1];
+        expect(selectedColors.has(background), sample.meta).toBe(false);
+        selectedColors.add(background);
+        expect(
+          colors.flatMap((color, index) =>
+            color === background ? [index + 1] : [],
+          ),
+          sample.meta,
+        ).toEqual(group);
+      }
+      expect(new Set(colors), sample.meta).toEqual(selectedColors);
+      for (const [kind, group] of Object.entries({
+        ins: inserted,
+        del: deleted,
+      })) {
+        if (!group.length) continue;
+        const color = colors[group[0] - 1];
+        const [red, green] = color.match(/[\d.]+/g)!.map(Number);
+        expect(
+          kind === "ins" ? green - red : red - green,
+          color,
+        ).toBeGreaterThan(0);
+      }
     }
     const tokenColors = await frames
       .first()

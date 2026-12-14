@@ -13,7 +13,7 @@
 
 ## 1단계 재점검
 
-설치 시점에 npm.cmd는 11.16.0으로 확인됐다. Python 3.14.4를 미리보기용으로 사용한다. Chromium Headless Shell을 설치하고 Windows에서 브라우저 테스트 2건을 통과했다. [명령과 실행 결과](development/SETUP.md)를 참고한다. Linux CI는 아직 연결하지 않았다.
+설치 시점에 npm.cmd는 11.16.0으로 확인됐다. Python 3.14.4를 미리보기용으로 사용한다. Chromium Headless Shell을 설치하고 Windows에서 브라우저 테스트 2건을 통과했다. [명령과 실행 결과](development/SUMMARY.md#1단계-초기-설정)를 참고한다. Linux CI는 아직 연결하지 않았다.
 
 ## 환경 구성 순서
 

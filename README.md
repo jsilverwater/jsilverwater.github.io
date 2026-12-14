@@ -2,7 +2,7 @@
 
 공개할 학술 기록과 일상 글을 직접 선별해 정적 사이트로 발행하고, 만드는 과정을 개발 학습 자료로 남긴다. 블로그 이름과 로고는 미정이다.
 
-현재는 **2단계 기술 검증** 중이다. 홈에는 정적 출력 확인용 임시 화면이 있다. [콘텐츠 실험](docs/development/CONTENT-TRIAL.md)은 테스트에서만 실행한다. [통합 명세서 v1.0](BLOG_SPEC_v1.0.md)이 요구사항의 기준이며 이후 승인 내역은 [결정 기록](docs/DECISIONS.md)에 남긴다. 원격 저장소와 배포 환경은 아직 연결하지 않았다.
+현재는 **2단계 기술 검증** 중이다. 홈에는 정적 출력 확인용 임시 화면이 있다. [콘텐츠 실험](docs/development/SUMMARY.md#2단계-콘텐츠-실험)은 테스트에서만 실행한다. [통합 명세서 v1.0](BLOG_SPEC_v1.0.md)이 요구사항의 기준이며 이후 승인 내역은 [결정 기록](docs/DECISIONS.md)에 남긴다. 원격 저장소와 배포 환경은 아직 연결하지 않았다.
 
 ## 로컬에서 시작하기
 
@@ -36,11 +36,11 @@ npx.cmd playwright install chromium --only-shell
 | npm.cmd run preview | 빌드된 파일을 http://127.0.0.1:4173 에서 확인 |
 | npm.cmd run test:e2e | 다시 빌드하고 임시 HTTP 서버에서 Chromium 검사 |
 
-미리보기와 브라우저 테스트에는 python 명령으로 실행 가능한 Python 3가 필요하다. 두 명령은 4173 포트를 공유하므로 미리보기를 종료한 뒤 테스트한다. [초기 설정 학습 기록](docs/development/SETUP.md)에서 각 파일의 역할을 확인할 수 있다.
+미리보기와 브라우저 테스트에는 python 명령으로 실행 가능한 Python 3가 필요하다. 두 명령은 4173 포트를 공유하므로 미리보기를 종료한 뒤 테스트한다. [초기 설정 학습 기록](docs/development/SUMMARY.md#1단계-초기-설정)에서 각 파일의 역할을 확인할 수 있다.
 
 ## 문서 길잡이
 
 - 개발을 시작할 때 [작업 규칙](AGENTS.md), [요구사항](docs/REQUIREMENTS.md), [개발 순서](docs/ROADMAP.md), [테스트 계획](docs/TESTING.md)을 확인한다.
 - 화면과 코드 구조는 [디자인](docs/DESIGN.md), [아키텍처](docs/ARCHITECTURE.md)를 참고한다.
 - 글을 올리기 전에 [콘텐츠 작성](docs/CONTENT.md)과 [배포 및 실패 처리](docs/DEPLOYMENT.md)를 읽는다. 개인 Vault는 연결하지 않는다.
-- 학습은 [구조와 동작 원리](docs/development/OVERVIEW.md), [용어집](docs/development/GLOSSARY.md)에서 시작한다. 진행 상황은 [변경 기록](docs/CHANGELOG.md)에 남긴다.
+- 학습은 [구조와 동작 원리](docs/development/SUMMARY.md), [용어집](docs/development/SUMMARY.md#개발-용어집)에서 시작한다. 진행 상황은 [변경 기록](docs/CHANGELOG.md)에 남긴다.

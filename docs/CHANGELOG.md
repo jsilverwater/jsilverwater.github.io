@@ -1,5 +1,10 @@
 # 변경 기록
 
+## 2026-12-14 · 추가·삭제 행 강조와 학습 문서 통합
+
+- Shiki 검증에 ins와 del 단독 및 조합 예제 4개를 추가했다. Markdown과 MDX에서 행별 배경색과 추가·삭제 구분을 확인했다.
+- 단계별 학습 내용, 개요, 용어집과 기록 양식을 [SUMMARY.md](development/SUMMARY.md)로 통합했다.
+
 ## 2026-12-14 · 2단계 콘텐츠 실험
 
 - Markdown과 MDX에서 Shiki Highlighter의 Bash 예제, 줄 번호, 제목, 단일·범위·혼합 강조와 조합을 검증했다.
