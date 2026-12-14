@@ -1,6 +1,6 @@
 # 정적 사이트의 구조
 
-현재 src/app의 공통 헤더·푸터·테마와 임시 홈, Posts와 About, 정적 출력 설정을 구현했다. 아래 콘텐츠 처리와 검색 흐름은 계획이다. Next.js App Router, React, TypeScript, Tailwind CSS와 CSS Variables로 구성한다. 요청 시 실행하는 애플리케이션 서버나 DB는 두지 않는다.
+현재 src/app의 공통 헤더·푸터·테마와 홈, Posts, 상세 페이지와 About, 정적 출력 설정을 구현했다. 4단계에서는 src/lib/prototype.ts의 합성 데이터로 정적 경로와 탐색을 검증한다. 아래 파일 기반 콘텐츠 처리와 검색 흐름은 계획이다. Next.js App Router, React, TypeScript, Tailwind CSS와 CSS Variables로 구성한다. 요청 시 실행하는 애플리케이션 서버나 DB는 두지 않는다.
 
 ## 빌드에서 브라우저까지
 

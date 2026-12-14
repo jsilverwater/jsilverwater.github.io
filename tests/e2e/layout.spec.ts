@@ -28,11 +28,13 @@ test("links and shared layout survive direct requests", async ({
     await menu.click();
     await page.keyboard.press("Tab");
   }
-  await expect(page.getByRole("link", { name: "Posts" })).toBeFocused();
+  await expect(
+    page.getByRole("link", { name: "Posts", exact: true }),
+  ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { name: "Posts" })).toBeVisible();
   await page.reload();
-  await expect(page.getByText("No posts yet.")).toBeVisible();
+  await expect(page.getByRole("article")).toHaveCount(4);
   if (info.project.name === "mobile") await menu.click();
   await page.getByRole("link", { name: "About" }).click();
   await expect(page.getByRole("main", { name: "About" })).toBeEmpty();

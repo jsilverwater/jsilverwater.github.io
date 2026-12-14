@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+<rect width="480" height="270" fill="#232323"/>
+<g transform="translate(240 135)" stroke="#efeee9" fill="none">
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(0)" opacity="0.35"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(5.625)" opacity="0.39"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(11.25)" opacity="0.43"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(16.875)" opacity="0.47"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(22.5)" opacity="0.51"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(28.125)" opacity="0.55"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(33.75)" opacity="0.59"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(39.375)" opacity="0.63"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(45)" opacity="0.67"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(50.625)" opacity="0.71"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(56.25)" opacity="0.75"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(61.875)" opacity="0.79"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(67.5)" opacity="0.83"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(73.125)" opacity="0.87"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(78.75)" opacity="0.91"/>
+<rect x="-80" y="-80" width="160" height="160" transform="rotate(84.375)" opacity="0.95"/>
+<rect x="-80" y="-80" width="160" height="160" stroke="#facc15" stroke-width="3"/>
+<circle cx="80" cy="-80" r="6" fill="#facc15" stroke="none"/>
+</g></svg>

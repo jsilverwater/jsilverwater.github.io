@@ -1,3 +1,4 @@
+import { PostLink } from "./PostLink";
 import Link from "next/link";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -6,7 +7,7 @@ export const siteName = "Math & CS";
 function MenuLinks() {
   return (
     <>
-      <a href="/posts/">Posts</a>
+      <PostLink>Posts</PostLink>
       <a href="/about/">About</a>
     </>
   );

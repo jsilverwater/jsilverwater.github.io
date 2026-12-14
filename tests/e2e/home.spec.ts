@@ -14,7 +14,7 @@ test("the static home page loads and survives a refresh", async ({ page }) => {
   await expect(heading).toBeVisible();
   await page.reload();
   await expect(heading).toBeVisible();
-  await expect(page.locator("main")).toHaveCSS("display", "flex");
+  await expect(page.locator("main .hero")).toHaveCSS("display", "flex");
   const dark = await page.evaluate(
     () => matchMedia("(prefers-color-scheme: dark)").matches,
   );
