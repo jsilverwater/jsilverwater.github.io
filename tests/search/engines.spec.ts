@@ -64,20 +64,10 @@ test("compare both engines with identical Korean and English queries", async ({
       "engine=pagefind",
     ],
     ["정렬", "1", "관련도", "", "최신순", "rank=latest"],
-    [
-      "제목만 일치",
-      "Counting",
-      "첫 문단 일부",
-      "",
-      "제목과 날짜만",
-      "excerpt=hide",
-    ],
-    ["강조", "정사각형", "강조 켜기", "", "강조 끄기", "mark=off"],
-    ["태그 선택 전", "", "모든 글", "", "태그 목록", "view=index"],
   ];
-  let html = `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>검색과 분류 비교</title>
+  let html = `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>검색 방식과 정렬 비교</title>
 <style>body{margin:4vw auto;padding:0 4vw;max-width:1100px;background:#f5f5f3;color:#181920;font:16px/1.65 system-ui}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}img{display:block;width:100%;border:1px solid #ddd;margin-top:10px}h2{margin-top:3rem}td,th{padding:8px;text-align:left;border-bottom:1px solid #ccc;overflow-wrap:anywhere}table{table-layout:fixed;width:100%;border-collapse:collapse}tr.diff{background:#ffeaaf}a{color:inherit;margin-right:1em}</style>
-<h1>검색과 분류 비교</h1><p>합성 글 4편 · 왼쪽이 현재 기본값입니다. 좁은 화면에서는 위에 표시됩니다.</p>`;
+<h1>검색 방식과 정렬 비교</h1><p>합성 글 4편 · 왼쪽이 현재 기본값입니다. 좁은 화면에서는 위에 표시됩니다.</p>`;
   html +=
     choices.map(([title], i) => `<a href="#v${i}">${title}</a>`).join("") +
     '<a href="#data">검색 결과표</a>';

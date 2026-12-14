@@ -42,6 +42,5 @@ export async function lookup(query: string, params: URLSearchParams) {
   return {
     kind: "posts" as const,
     items: resultsFor(posts, query, options, ranked),
-    highlight: options.highlight,
   };
 }

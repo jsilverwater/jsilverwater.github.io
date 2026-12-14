@@ -8,20 +8,14 @@ import { categoryUrl, matchesTag, tagIndex } from "../../lib/content/tags";
 export function Categories({ posts }: { posts: Post[] }) {
   const params = useSearchParams();
   const selected = params.get("tag")?.trim().replace(/^#/, "") ?? "";
-  const indexOnly = !selected && params.get("view") === "index";
+  const tags = tagIndex(posts);
   const items = selected
     ? posts.filter((post) => matchesTag(post.tags, selected))
-    : posts;
+    : [];
   return (
     <>
       <nav className="tag-index" aria-label="Categories">
-        <a
-          href="/categories/"
-          aria-current={!selected && !indexOnly ? "page" : undefined}
-        >
-          All posts <span>{posts.length}</span>
-        </a>
-        {tagIndex(posts).map(({ tag, count }) => (
+        {tags.map(({ tag, count }) => (
           <a
             key={tag}
             href={categoryUrl(tag)}
@@ -33,18 +27,20 @@ export function Categories({ posts }: { posts: Post[] }) {
           </a>
         ))}
       </nav>
-      {indexOnly ? (
-        <p>Select a tag to see its posts.</p>
+      {!selected ? (
+        tags.length ? null : (
+          <p>No tags yet.</p>
+        )
       ) : (
         <>
           <p className="category-count" role="status">
-            {selected && <strong>#{selected} · </strong>}
+            <strong>#{selected} · </strong>
             {items.length} {items.length === 1 ? "post" : "posts"}
           </p>
           {items.length ? (
             <PostGrid items={items} />
           ) : (
-            <p>{selected ? "No posts found for this tag." : "No posts yet."}</p>
+            <p>No posts found for this tag.</p>
           )}
         </>
       )}

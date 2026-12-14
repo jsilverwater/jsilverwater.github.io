@@ -139,7 +139,6 @@ export function Search() {
                 </a>
               ))
             : result?.items.map((post) => {
-                const term = result.highlight ? query : "";
                 return (
                   <a
                     className="post-result"
@@ -155,11 +154,11 @@ export function Search() {
                       }
                     />
                     <span>
-                      <strong>{highlight(post.title, term)}</strong>
+                      <strong>{highlight(post.title, query)}</strong>
                       <PostDate date={post.date} />
                       {post.snippet && (
                         <span className="snippet">
-                          {highlight(post.snippet, term)}
+                          {highlight(post.snippet, query)}
                         </span>
                       )}
                     </span>

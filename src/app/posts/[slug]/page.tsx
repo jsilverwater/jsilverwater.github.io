@@ -17,7 +17,12 @@ type Props = { params: Promise<{ slug: string }> };
 
 async function findPost(params: Props["params"], posts = getPosts()) {
   const { slug } = await params;
-  return posts.find((post) => post.slug === slug) ?? notFound();
+  // Static export can pass the encoded path segment to the page.
+  return (
+    posts.find(
+      (post) => post.slug === slug || encodeURIComponent(post.slug) === slug,
+    ) ?? notFound()
+  );
 }
 
 export async function generateMetadata({ params }: Props) {

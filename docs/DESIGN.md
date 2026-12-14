@@ -8,9 +8,9 @@
 | /posts/[slug] | 제목 → 날짜와 태그 → 본문 → 이전·다음 글 |
 | /categories | 자동 태그 목록, 선택한 태그의 글을 최신순 표시 |
 
-헤더 왼쪽은 Posts와 About, 가운데는 홈으로 가는 제목과 로고, 오른쪽은 항상 보이는 검색 입력란과 테마 버튼이다. Categories는 게시글 태그나 #tag 검색으로 접근한다. /categories/?tag=Algebra에서 선택 결과를 표시한다. /categories/는 모든 글, /categories/?view=index는 분류 목록과 선택 안내를 표시한다.
+헤더 왼쪽은 Posts와 About, 가운데는 홈으로 가는 제목과 로고, 오른쪽은 항상 보이는 검색 입력란과 테마 버튼이다. Categories는 게시글 태그나 #tag 검색으로 접근한다. /categories/?tag=Algebra에서 선택 결과를 표시한다. /categories/에는 태그 목록과 글 개수만 표시한다.
 
-Home과 Posts는 썸네일·날짜·제목·description·태그를 담은 세로 카드로 데스크톱 한 행에 3개씩 배치한다. Categories에서도 같은 카드를 쓴다. 검색은 가로 카드로 왼쪽에 썸네일, 오른쪽에 제목·날짜·일치 본문 발췌를 둔다. description은 제외한다.
+Home과 Posts는 썸네일·날짜·제목·description·태그를 담은 세로 카드로 데스크톱 한 행에 3개씩 배치한다. Categories에서도 같은 카드를 쓴다. 검색은 가로 카드로 왼쪽에 썸네일, 오른쪽에 제목·날짜·일치 본문 발췌를 둔다. 제목만 일치하면 본문 앞부분을 발췌한다. 제목과 발췌에서 검색어를 강조하고 description은 제외한다.
 
 ## 3단계 시안
 

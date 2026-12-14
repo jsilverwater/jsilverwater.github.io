@@ -10,6 +10,7 @@ test("capture real pages across layouts and themes", async ({ page }) => {
   const views = [
     ["홈", "/"],
     ["글 목록", "/posts/"],
+    ["태그 목록", "/categories/"],
     ["태그 분류", "/categories/?tag=math"],
     ["수식과 TikZ", "/posts/square-symmetry/"],
     ["코드와 Mermaid", "/posts/binary-search/"],
@@ -20,6 +21,8 @@ test("capture real pages across layouts and themes", async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
     for (const [i, [name, path]] of views.entries()) {
       await page.goto(path);
+      if (name === "태그 목록")
+        await expect(page.locator(".tag-index a").first()).toBeVisible();
       if (name === "태그 분류")
         await expect(page.getByRole("article")).toHaveCount(2);
       if (name === "코드와 Mermaid")
@@ -62,7 +65,7 @@ test("capture real pages across layouts and themes", async ({ page }) => {
 <select aria-label="페이지" id="scene">${views.map(([name], i) => '<option value="' + i + '">' + name + "</option>").join("")}</select>
 <select aria-label="너비" id="size">${widths.map((width) => '<option value="' + width + '">' + width + "px</option>").join("")}</select>
 <select aria-label="테마" id="theme"><option value="light">라이트</option><option value="dark">다크</option></select>
-<a href="index.html">검색과 분류 비교 →</a></header><img alt="선택한 화면의 브라우저 캡처">
+<a href="index.html">검색 방식과 정렬 비교 →</a></header><img alt="선택한 화면의 브라우저 캡처">
 <script>
 const selects=[...document.querySelectorAll("select")];
 function draw(){const [i,width,theme]=selects.map(s=>s.value);document.querySelector("img").src="page-"+i+"-"+theme+"-"+width+".png";window.scrollTo(0,0)}
@@ -70,12 +73,12 @@ selects.forEach(s=>s.onchange=draw);draw();
 </script></html>`;
   writeFileSync(folder + "gallery.html", html);
   await page.goto(pathToFileURL(resolve(folder + "gallery.html")).href);
-  await page.locator("#scene").selectOption("4");
+  await page.locator("#scene").selectOption("5");
   await page.locator("#size").selectOption("768");
   await page.locator("#theme").selectOption("dark");
   await expect(page.locator("img")).toHaveAttribute(
     "src",
-    "page-4-dark-768.png",
+    "page-5-dark-768.png",
   );
   await page.locator("img").evaluate((el) => (el as HTMLImageElement).decode());
 });

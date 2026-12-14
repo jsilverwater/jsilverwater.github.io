@@ -26,11 +26,14 @@ test("tags open filtered categories; history and refresh restore selection", asy
   await expect(cards).toHaveCount(1);
   await page.goto("/categories/?tag=Unknown");
   await expect(page.getByText("No posts found for this tag.")).toBeVisible();
-  await page.goto("/categories/?view=index");
-  await expect(page.getByText("Select a tag to see its posts.")).toBeVisible();
+  await page.goto("/categories/");
+  await expect(tags.getByText("#Algorithms")).toBeVisible();
+  await expect(tags.getByText("All posts")).toHaveCount(0);
   await expect(cards).toHaveCount(0);
-  await tags.getByText("All posts").click();
-  await expect(cards).toHaveCount(4);
+  await tags.getByText("#Algorithms").click();
+  await expect(cards).toHaveCount(1);
+  await page.goBack();
+  await expect(cards).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     page.viewportSize()?.width,
   );

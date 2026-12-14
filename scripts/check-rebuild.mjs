@@ -32,7 +32,7 @@ writeFileSync(
   ),
 );
 mkdirSync(file("content/posts"), { recursive: true });
-function build(label, expected, missing = "error") {
+function build(label, expected) {
   const result = spawnSync(
     process.execPath,
     [resolve("node_modules/next/dist/bin/next"), "build"],
@@ -42,8 +42,6 @@ function build(label, expected, missing = "error") {
       env: {
         ...process.env,
         NEXT_TELEMETRY_DISABLED: "1",
-        BLOG_MISSING_IMAGE: missing,
-        BLOG_SLUG: "unicode",
       },
     },
   );
@@ -56,7 +54,7 @@ function build(label, expected, missing = "error") {
   if (!expected) verifyExport(cwd);
   return log;
 }
-function post(path, slug, tag, text) {
+function post(path, slug, tag, text, thumbnail) {
   writeFileSync(
     file("content/posts/" + path),
     [
@@ -66,6 +64,7 @@ function post(path, slug, tag, text) {
       "date: 2025-01-01",
       "description: Sample",
       "tags: [" + tag + "]",
+      ...(thumbnail ? ["thumbnail: " + thumbnail] : []),
       "---",
       text,
     ].join("\n"),
@@ -97,10 +96,21 @@ for (const path of [
   assert.doesNotMatch(value, /OldTag|OldPhrase|\/posts\/former/);
   assert.match(value, /NewTag/);
 }
-post("c.md", "added", "OtherTag", "![diagram](/images/missing.png)");
-build("missing", /Missing image/);
-assert.match(build("warning", null, "warn"), /Missing image/);
-assert.ok(!read("out/posts/added/index.html").includes("/images/missing.png"));
+post(
+  "c.md",
+  "군론",
+  "OtherTag",
+  "![diagram](/images/missing.png)",
+  "/images/cover.png",
+);
+const warnings = build("warning");
+assert.match(warnings, /Missing image \/images\/missing.png/);
+assert.match(warnings, /Missing image \/images\/cover.png/);
+assert.ok(!read("out/posts/군론/index.html").includes("/images/missing.png"));
+assert.match(read("out/posts/군론/index.html"), /diagram/);
+assert.ok(!read("out/posts/index.html").includes("/images/cover.png"));
+assert.ok(!index().find((p) => p.slug === "군론").thumbnail);
+cpSync(file("out"), file("unicode-preview"), { recursive: true });
 post("c.md", "added", "OtherTag", "Valid body");
 post("b.mdx", "kept", "NewTag", "<Oops>");
 build("invalid", /b\.mdx/);
@@ -109,7 +119,7 @@ renameSync(file("content/posts/b.mdx"), file("moved.mdx"));
 build("empty");
 assert.deepEqual(index(), []);
 assert.match(read("out/posts/index.html"), /No posts yet/);
-for (const slug of ["_empty", "kept", "added"]) {
+for (const slug of ["_empty", "kept", "added", "군론"]) {
   assert.ok(!existsSync(file("out/posts/" + slug + "/index.html")), slug);
   assert.ok(!read("out/index.html").includes("/posts/" + slug + "/"));
 }

@@ -101,13 +101,13 @@ Windows에서 병렬 탐색 중 시간 초과와 연결 중단이 발생했다. 
 
 ## 6단계 파일과 렌더링
 
-단위 64건과 정적 빌드 후 Chromium 36건이 통과했다. [실제 글 화면](../tests/e2e/articles.spec.ts)에서 수식, SVG, 코드 제목·줄 번호·강조, 테마 전환과 MDX 접기 동작을 확인했다. [빌드 선택지](../tests/unit/options.test.ts)는 같은 날짜의 정렬, 한글 slug와 누락 이미지를 양쪽 모드에서 비교한다. D12에 따라 날짜 전용 검사와 미래 공개 시점 검사는 추가하지 않았다.
+단위 64건과 정적 빌드 후 Chromium 36건이 통과했다. [실제 글 화면](../tests/e2e/articles.spec.ts)에서 수식, SVG, 코드 제목·줄 번호·강조, 테마 전환과 MDX 접기 동작을 확인했다. [콘텐츠 정책 검사](../tests/unit/options.test.ts)는 같은 날짜의 정렬, 한글 slug와 누락 이미지 경고를 확인한다. D12에 따라 날짜 전용 검사와 미래 공개 시점 검사는 추가하지 않았다.
 
-[태그 검사](../tests/unit/tags.test.ts)는 부모 태그를 명시하지 않은 경우와 수정 후 개수를 검사한다. [Categories 검사](../tests/e2e/categories.spec.ts)는 두 가지 미선택 화면, 하위 글 포함, 잘못된 태그, 키보드와 브라우저 이력 중 새로고침과 뒤로 가기를 확인한다. 이 시점에 단위 67건과 브라우저 38건이 통과했다.
+[태그 검사](../tests/unit/tags.test.ts)는 부모 태그를 명시하지 않은 경우와 수정 후 개수를 검사한다. [Categories 검사](../tests/e2e/categories.spec.ts)는 태그만 있는 첫 화면, 하위 글 포함, 잘못된 태그, 키보드와 브라우저 이력 중 새로고침과 뒤로 가기를 확인한다. 이 시점에 단위 67건과 브라우저 38건이 통과했다.
 
 ## 검색 비교
 
-2026-12-15 Windows 로컬에서 단위 70건과 Chromium 42건, 추가 엔진 비교 1건을 통과했다. [검색 검사](../tests/e2e/search.spec.ts)는 두 화면에서 키보드, 태그, 한·영 입력, 연속 입력과 특수문자를 확인한다. [엔진 비교](../tests/search/engines.spec.ts)는 21개 입력을 두 번 실행하고 결과와 화면 10개를 기록한다. 모든 검색어의 순위를 자동 채점하지 않는다. 글을 바꿀 때는 합성 예제에 고정된 기대값도 검토한다.
+2026-12-15 Windows 로컬에서 단위 70건과 Chromium 42건, 추가 엔진 비교 1건을 통과했다. [검색 검사](../tests/e2e/search.spec.ts)는 두 화면에서 키보드, 태그, 한·영 입력, 연속 입력과 특수문자를 확인한다. [엔진 비교](../tests/search/engines.spec.ts)는 21개 입력을 두 번 실행하고 결과와 화면 4개를 기록한다. 모든 검색어의 순위를 자동 채점하지 않는다. 글을 바꿀 때는 합성 예제에 고정된 기대값도 검토한다.
 
 ```powershell
 npm.cmd install --prefix node_modules/.search-review --ignore-scripts --no-audit --no-fund --no-save --package-lock=false pagefind@1.6.0
@@ -117,11 +117,25 @@ npm.cmd run review:search
 
 playwright-report/search/index.html은 로컬에서 직접 열 수 있다. 화면 파일은 같은 폴더에 둔다. out/pagefind는 비교 전용이며 일반 빌드로 out을 다시 만들면 비교 명령을 다시 실행한다. 임시 설치는 npm ci 이후 다시 필요할 수 있다.
 
+## 문자열 검색 속도
+
+정적 빌드 후 `npm.cmd run test:search-speed`로 [측정 코드](../tests/search/speed.spec.ts)를 실행한다. 네 편의 합성 본문을 반복해 글당 약 3,000자로 맞췄다. 로컬 Chromium에서 입력 이벤트부터 결과 카드의 배치 계산까지 측정했다. 120ms 입력 대기를 포함한다. 한글을 조합하는 시간과 화면에 실제 픽셀이 표시되기까지의 시간은 포함하지 않는다.
+
+| 글 수 | 압축 전 JSON | 첫 검색 1% 일치 | 재검색 1% 일치 | 재검색 10% 일치 | 재검색 100% 일치 |
+| --- | --- | --- | --- | --- | --- |
+| 100 | 0.49 MB | 154 ms | 127 ms | 141 ms | 182 ms |
+| 500 | 2.46 MB | 222 ms | 143 ms | 162 ms | 255 ms |
+| 1,000 | 4.92 MB | 269 ms | 154 ms | 200 ms | 352 ms |
+
+2026-12-15 Windows에서 각 크기의 첫 검색은 한 번, 재검색은 조건별 5회 중앙값이다. 첫 요청에 Playwright가 로컬에서 JSON을 전달하므로 실제 배포망의 다운로드 속도는 추정할 수 없다. 각 크기에서 색인은 한 번만 요청됐다. Pagefind와의 속도 비교나 실기기 측정은 수행하지 않았다. 원시 측정값은 playwright-report/search/speed.json에 남긴다.
+
 ## 통합 검증
+
+D23·D24 반영 후 단위 71건, 앱 브라우저 46건, 엔진 비교와 갤러리 2건, 검색 속도 측정 1건, 격리된 재빌드 5개 시나리오가 통과했다. unicode-preview를 로컬 HTTP로 열고 Chromium에서 목록의 군론 링크를 클릭해 본문 대체 텍스트와 새로고침을 확인했다. 타입 검사, ESLint와 Prettier도 통과했다. 미래 글 전용 테스트는 D12에 따라 수행하지 않았다.
 
 2026-12-15 Windows 로컬에서 단위 70건, Chromium 앱 검사 46건, 검색 비교와 갤러리 검사 2건이 통과했다. 재빌드 6가지 시나리오도 예상한 성공 또는 실패를 확인했다. 타입 검사, ESLint와 Prettier를 통과했다. Linux CI와 실제 모바일 기기는 미검증이다.
 
 - `npm.cmd run test:rebuild`는 playwright-report/rebuild-로 시작하는 새 실험 폴더에서 앱 소스와 합성 글로 Next.js를 반복 빌드한다. 로그와 산출물은 그 폴더에 남는다. 일반 준비 스크립트와 그림 생성은 실제 앱 검사에서 실행한다.
-- [재빌드 검사](../scripts/check-rebuild.mjs)는 글 추가·수정·제거 후 옛 태그와 이전 주소가 남지 않는지, Wikilink 경고가 있는지 확인한다. 누락된 이미지의 두 정책을 각각 실행한다. 잘못된 MDX는 해당 파일을 명시하고 빌드가 실패해야 통과한다. 글이 없으면 빈 목록과 인덱스를 만들고 내부 임시 경로도 산출물에서 제외해야 한다.
+- [재빌드 검사](../scripts/check-rebuild.mjs)는 글 추가·수정·제거 후 옛 태그와 이전 주소가 남지 않는지, Wikilink 경고가 있는지 확인한다. 한글 주소로 생성된 상세 HTML에 글이 있고 누락된 썸네일과 본문 이미지가 각각 경고를 남기는지 확인한다. 이 결과물은 실험 폴더의 unicode-preview에도 보관한다. 잘못된 MDX는 해당 파일을 명시하고 빌드가 실패해야 통과한다. 글이 없으면 빈 목록과 인덱스를 만들고 내부 임시 경로도 산출물에서 제외해야 한다.
 - `npm.cmd run test:e2e -- --workers=2`는 앱을 빌드하고 로컬 Chromium에서 검사한다. [추가 시나리오](../tests/e2e/integration.spec.ts)는 320px와 768px에서 8개 경로의 가로 넘침과 검색창, 조합 이벤트와 색인 요청 재시도를 검사한다. 실제 모바일 키보드와 운영체제의 입력기는 별도 확인이 필요하다.
-- 위 검색 비교 명령은 [갤러리 검사](../tests/search/gallery.spec.ts)도 실행한다. playwright-report/search/gallery.html에서 홈, 목록, 분류, 수식과 그림, 코드와 흐름도, 검색 화면을 390px·768px·1440px 및 두 테마로 볼 수 있다. 브라우저 창보다 큰 캡처는 축소 표시한다.
+- 위 검색 비교 명령은 [갤러리 검사](../tests/search/gallery.spec.ts)도 실행한다. playwright-report/search/gallery.html에서 홈, 글 목록, 태그 목록, 분류 결과, 수식과 그림, 코드와 흐름도, 검색 화면을 390px·768px·1440px 및 두 테마로 볼 수 있다. 브라우저 창보다 큰 캡처는 축소 표시한다.

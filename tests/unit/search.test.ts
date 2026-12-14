@@ -48,14 +48,36 @@ test("rank, excerpt and tag options are independent", () => {
     },
   ];
   expect(resultsFor(items, "algebra", options)[0].snippet).toBe("Introduction");
-  expect(
-    resultsFor(items, "algebra", { ...options, intro: false })[0].snippet,
-  ).toBe("");
+  expect(resultsFor(items, "algebra", options)[0].slug).toBe("a");
   expect(
     resultsFor(items, "algebra", { ...options, latest: true })[0].slug,
   ).toBe("b");
   expect(resultsFor(items, "algebra", options, ["b"])).toHaveLength(1);
   expect(suggestTags(items, "#math")[0]).toEqual({ tag: "math", count: 2 });
+});
+test("rank uses the strongest field per word, then date and slug", () => {
+  const base = {
+    slug: "z",
+    title: "linear",
+    date: "2025-01-01",
+    body: "matrix",
+    tags: ["linear"],
+  };
+  const items = [
+    {
+      ...base,
+      slug: "c",
+      title: "notes",
+      tags: [],
+      body: "linear matrix linear",
+    },
+    { ...base, slug: "b", title: "notes" },
+    base,
+    { ...base, slug: "a" },
+  ];
+  expect(
+    resultsFor(items, "linear matrix", options).map((p) => p.slug),
+  ).toEqual(["a", "z", "b", "c"]);
 });
 test("long matches are centered in the excerpt and marks are literal", () => {
   const post = {

@@ -1,3 +1,4 @@
+import { compareSlugs } from "../content/options";
 import { matchesTag, tagIndex } from "../content/tags";
 
 export interface SearchResult {
@@ -11,16 +12,12 @@ export interface SearchResult {
 export type SearchDocument = Omit<SearchResult, "snippet"> & { body: string };
 export type SearchOptions = {
   engine: "literal" | "pagefind";
-  intro: boolean;
   latest: boolean;
-  highlight: boolean;
 };
 export function settings(params: URLSearchParams): SearchOptions {
   return {
     engine: params.get("engine") === "pagefind" ? "pagefind" : "literal",
-    intro: params.get("excerpt") !== "hide",
     latest: params.get("rank") === "latest",
-    highlight: params.get("mark") !== "off",
   };
 }
 
@@ -63,17 +60,16 @@ export function resultsFor(
       match === Infinity ? 0 : Array.from(body.slice(0, match)).length;
     const start = Math.max(0, Math.min(offset - 40, chars.length - 130));
     const snippet =
-      match === Infinity && !options.intro
-        ? ""
-        : (start ? "…" : "") +
-          chars.slice(start, start + 130).join("") +
-          (chars.length > start + 130 ? "…" : "");
+      (start ? "…" : "") +
+      chars.slice(start, start + 130).join("") +
+      (chars.length > start + 130 ? "…" : "");
     return [{ score, result: { ...post, snippet } }];
   });
   results.sort(
     (a, b) =>
       (options.latest ? 0 : b.score - a.score) ||
-      b.result.date.localeCompare(a.result.date),
+      b.result.date.localeCompare(a.result.date) ||
+      compareSlugs(a.result.slug, b.result.slug),
   );
   return results.map((row) => row.result);
 }

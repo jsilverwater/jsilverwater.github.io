@@ -16,7 +16,8 @@
     "test": "vitest run",
     "test:rebuild": "node scripts/check-rebuild.mjs",
     "test:e2e": "npm run build && playwright test",
-    "review:search": "node scripts/review-search.mjs && playwright test --config tests/search/playwright.config.ts",
+    "review:search": "node scripts/review-search.mjs && playwright test --config tests/search/playwright.config.ts engines.spec.ts gallery.spec.ts",
+    "test:search-speed": "playwright test --config tests/search/playwright.config.ts speed.spec.ts",
     "test:export": "node tests/export/prepare.mjs && next build tests/export && playwright test --config tests/export/playwright.config.ts"
   },
   "dependencies": {

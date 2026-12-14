@@ -2,9 +2,8 @@ import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
 import type { Root } from "mdast";
 import { visit } from "unist-util-visit";
-import { policy } from "./options";
 
-export function checkImage(url: string, file: string, mode = policy.missing) {
+export function checkImage(url: string, file: string) {
   if (/^https?:\/\//i.test(url)) return url;
   const path = decodeURIComponent(url.split(/[?#]/)[0]);
   if (
@@ -16,7 +15,6 @@ export function checkImage(url: string, file: string, mode = policy.missing) {
   const local = join("public", path);
   if (existsSync(local) && statSync(local).isFile()) return url;
   const message = file + ": Missing image " + url;
-  if (mode === "error") throw Error(message);
   console.warn("[content] " + message);
   return undefined;
 }

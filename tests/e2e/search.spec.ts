@@ -55,11 +55,7 @@ test("rapid typing, literal special characters and missing results", async ({
   await expect(page.locator(".search-results img")).toHaveCount(0);
   await input.fill(" ");
   await expect(page.locator(".search-results")).toHaveCount(0);
-  await page.goto("/?excerpt=hide&mark=off");
-  await input.fill("GroupTheory");
-  await expect(page.locator(".post-result")).toHaveCount(1);
-  await expect(page.locator(".snippet")).toHaveCount(0);
-  await input.fill("Binary");
-  await expect(page.locator(".post-result")).toContainText("Binary");
-  await expect(page.locator(".search-results mark")).toHaveCount(0);
+  await input.fill("Counting");
+  await expect(page.locator(".post-result strong mark")).toHaveText("Counting");
+  await expect(page.locator(".snippet")).toHaveText(/^At a gathering/);
 });

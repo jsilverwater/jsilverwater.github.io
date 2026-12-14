@@ -15,19 +15,7 @@ const diagrams = new Map();
 for (const [file, raw] of Object.entries(sources())) {
   if (!raw.includes("tikz")) continue;
   try {
-    const { content, data } = matter(raw);
-    const date =
-      data.date instanceof Date
-        ? data.date.toISOString().slice(0, 10)
-        : data.date;
-    if (
-      process.env.BLOG_FUTURE === "omit" &&
-      date >
-        new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" }).format(
-          new Date(),
-        )
-    )
-      continue;
+    const { content } = matter(raw);
     const parser = /\.mdx$/i.test(file)
       ? createProcessor({ remarkPlugins: [gfm, math] })
       : unified().use(parse).use(gfm).use(math);
