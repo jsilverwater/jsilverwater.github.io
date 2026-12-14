@@ -73,6 +73,18 @@ Windows 로컬에서 Vitest 58건, 정적 빌드 후 Chromium 22건을 통과했
 
 [단위 검사](../tests/unit/posts.test.ts)는 정렬 시 원본 유지, 빈 목록과 한 편의 요약을 확인한다. [브라우저 검사](../tests/e2e/posts.spec.ts)는 홈에서 Projects 제목이 사라졌는지, 합성 글의 순서와 개수, 320·768·1200px 열 수, 빈 이미지 영역의 높이, 상세 페이지 새로고침과 본문 언어, 이전·다음 링크의 방향과 양 끝을 검사한다. 같은 날짜의 정렬 정책과 실제 파일 변경은 6단계에서 검증한다.
 
+## 5단계 디자인 비교
+
+로컬에서만 사용하는 선택 검사다. 비교용 글꼴이 없을 때 프로젝트 루트에서 아래 첫 명령을 실행한다. 임시 폴더는 npm ci를 실행하면 사라질 수 있다.
+
+```powershell
+npm.cmd install --prefix node_modules/.design-review --ignore-scripts --no-audit --no-fund --no-save --package-lock=false pretendard@1.3.9 @fontsource-variable/geist@5.3.1 @fontsource-variable/jetbrains-mono@5.3.1
+npm.cmd run build
+npx.cmd playwright test --config tests/design/playwright.config.ts
+```
+
+[비교 검사](../tests/design/review.spec.ts)는 4175번 로컬 포트에서 out 폴더를 제공한다. 홈과 글 목록, 한국어와 영어 상세 글을 각각 390·768·1440px 및 두 테마로 검사한다. 시안마다 가로 넘침을 확인하고 B에서 글꼴 세 개의 로드를 검사한다. C에서 첫 Tab 포커스의 윤곽선을 확인한다. Windows Chromium에서 24건이 통과했다. 비교 페이지에서 72장 모두 디코딩되고 지정한 너비와 일치했다. 실제 모바일 기기와 다른 브라우저의 글꼴 표현은 별도 검수가 필요하다.
+
 ## 실행과 기록
 
 - 단위 테스트는 입력과 변환 결과를 비교한다. 브라우저 테스트는 실제 페이지 탐색과 상호작용을 확인한다. 개발 서버만으로 정적 내보내기와 검색 성공을 판정하지 않는다.

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Math & CS · 1차 디자인 검수</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #eaeae8;
+      color: #212121;
+      margin: 0;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    header {
+      background: #fff;
+      position: sticky;
+      top: 0;
+      padding: 12px 3%;
+      box-shadow: 0 1px 4px #0001;
+    }
+    form {
+      display: flex;
+      gap: 8px 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    strong {
+      margin-right: auto;
+    }
+    select {
+      font: inherit;
+      padding: 5px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      color: inherit;
+      background: white;
+    }
+    main {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      padding: 16px;
+      align-items: start;
+    }
+    figure {
+      min-width: 0;
+      margin: 0;
+    }
+    figcaption {
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      box-shadow: 0 4px 14px #0001;
+    }
+    small {
+      display: block;
+      margin-top: 6px;
+      color: #555;
+    }
+    @media (max-width: 760px) {
+      main {
+        flex-direction: column;
+        align-items: center;
+      }
+      strong {
+        width: 100%;
+      }
+    }
+  </style>
+  <header>
+    <form>
+      <strong>Math &amp; CS　/　1차 디자인 검수</strong>
+      <label
+        >화면
+        <select id="screen">
+          <option value="ko">한글 · 수식 · 코드</option>
+          <option value="en">영문 본문</option>
+          <option value="home">홈</option>
+          <option value="posts">글 목록</option>
+        </select></label
+      >
+      <label
+        >너비
+        <select id="width">
+          <option>390</option>
+          <option>768</option>
+          <option>1440</option>
+        </select></label
+      >
+      <label
+        >테마
+        <select id="mode">
+          <option value="light">라이트</option>
+          <option value="dark">다크</option>
+        </select></label
+      >
+      <label
+        >비교
+        <select id="variants">
+          <option>ABC</option>
+          <option>AB</option>
+          <option>BC</option>
+          <option>AC</option>
+          <option>A</option>
+          <option>B</option>
+          <option>C</option>
+        </select></label
+      >
+    </form>
+    <small
+      >B·C는 Geist, Pretendard, JetBrains Mono를 사용합니다. 이미지를 누르면
+      원본 크기로 열립니다. 수식과 코드가 있는 한글 글은 검수용
+      예시입니다.</small
+    >
+  </header>
+  <main></main>
+  <script>
+    const captions = {
+      A: "현재 글꼴 · 780px · 18px",
+      B: "후보 글꼴 · 780px · 18px",
+      C: "후보 글꼴 · 760px · 17px",
+    };
+    function show() {
+      const value = (id) => document.getElementById(id).value;
+      const main = document.querySelector("main");
+      main.replaceChildren();
+      for (const variant of value("variants")) {
+        const figure = document.createElement("figure");
+        const caption = document.createElement("figcaption");
+        caption.textContent = variant + "　" + captions[variant];
+        const link = document.createElement("a");
+        const image = new Image();
+        image.alt = caption.textContent;
+        link.href = image.src =
+          [variant, value("screen"), value("width"), value("mode")].join("-") +
+          ".png";
+        link.target = "_blank";
+        link.append(image);
+        figure.append(caption, link);
+        main.append(figure);
+      }
+    }
+    document.querySelector("form").onchange = show;
+    show();
+  </script>
+</html>
