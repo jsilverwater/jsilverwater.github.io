@@ -6,8 +6,8 @@ import katex from "katex";
 const output = resolve("playwright-report/design");
 // Only A and B need overrides. C is the built site.
 const originalLayout = `
-@media(min-width:761px){.frame{width:min(1120px,90%)}.hero{padding-block:4rem}.orbit{width:33%}.hero h1{font-size:clamp(2.4rem,5.25vw,4.4rem)}}
-@media(max-width:760px){.hero{padding-block:2.5rem;gap:2rem}.orbit{width:min(65%,15rem)}.hero h1{font-size:clamp(2rem,8vw,3rem)}}
+@media(min-width:761px){.frame{width:min(1120px,90%)}.hero-content{padding-block:4rem}.orbit{width:33%}.hero h1{font-size:clamp(2.4rem,5.25vw,4.4rem)}}
+@media(max-width:760px){.hero-content{padding-block:2.5rem;gap:2rem}.orbit{width:min(65%,15rem)}.hero h1{font-size:clamp(2rem,8vw,3rem)}}
 .reading{max-width:780px;padding-block:clamp(3rem,7vw,6rem)}
 .reading p{font-size:18px;line-height:1.9;margin-block:1.5rem}
 .byline{margin-bottom:3rem}

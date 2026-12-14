@@ -1,5 +1,6 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from sys import argv
 
 
 class PreviewServer(ThreadingHTTPServer):
@@ -8,5 +9,6 @@ class PreviewServer(ThreadingHTTPServer):
 
 
 handler = partial(SimpleHTTPRequestHandler, directory="out")
-with PreviewServer(("127.0.0.1", 4174), handler) as server:
+port = int(argv[1]) if len(argv) > 1 else 4174
+with PreviewServer(("127.0.0.1", port), handler) as server:
     server.serve_forever()

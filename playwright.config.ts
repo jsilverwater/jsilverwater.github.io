@@ -4,7 +4,7 @@ const baseURL = "http://127.0.0.1:4173";
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  webServer: { command: "npm run preview", url: baseURL },
+  webServer: { command: "python tests/export/serve.py 4173", url: baseURL },
   use: { baseURL, browserName: "chromium" },
   projects: [
     {

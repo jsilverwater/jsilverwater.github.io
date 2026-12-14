@@ -32,6 +32,7 @@ test("links and shared layout survive direct requests", async ({
     page.getByRole("link", { name: "Posts", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Enter");
+  await page.waitForURL("/posts/");
   await expect(page.getByRole("heading", { name: "Posts" })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("article")).toHaveCount(4);
