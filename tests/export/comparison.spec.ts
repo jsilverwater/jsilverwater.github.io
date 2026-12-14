@@ -1,5 +1,18 @@
 import { test, expect } from "@playwright/test";
 
+test("unsupported content still exports the rest of the article", async ({
+  page,
+}) => {
+  const response = await page.goto("/diagnostics/");
+  expect(response?.status()).toBe(200);
+  await expect(page.locator("kbd")).toHaveText("K");
+  await expect(page.getByText("[[Example]]", { exact: true })).toBeVisible();
+  await expect(page.getByText("Calculation:", { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "End of article" }),
+  ).toBeVisible();
+});
+
 for (const compiler of ["direct", "remote"]) {
   for (const mode of ["static", "live"]) {
     const path = `/${compiler}-${mode}/`;

@@ -8,6 +8,7 @@
    - [태그 분류와 상위 검색](#태그-분류와-상위-검색)
    - [콜아웃과 문법 경고](#콜아웃과-문법-경고)
    - [MDX와 Mermaid 정적 빌드 비교](#mdx와-mermaid-정적-빌드-비교)
+   - [수식 엔진과 빌드 경고](#수식-엔진과-빌드-경고)
 4. [개발 용어집](#개발-용어집)
 5. [학습 기록 양식](#학습-기록-양식)
 
@@ -145,6 +146,32 @@ Mermaid는 pre에 원문을 보존해 Shiki 처리와 분리한다. [브라우�
 - 일부 브라우저에서 버튼이 계속 비활성화됐다. 요청 로그에 CSS와 JavaScript 연결 거절이 나타났고 [로컬 서버](../../tests/export/serve.py)의 대기열을 5에서 128로 늘린 뒤 다시 확인했다.
 
 이 예제에서 SVG 파일은 각각 10,356바이트와 10,839바이트이고 Mermaid 스크립트는 5,757,583바이트다. 압축 전 파일 크기이며 네트워크 전송 시간이나 모든 그림의 크기를 뜻하지 않는다. 스크립트는 여러 그림에서 재사용할 수 있다. SVG 방식은 그림마다 파일을 생성해야 하며 빌드 환경에 Chromium이 필요하다. 이번 실험 범위는 한 페이지에 흐름도 하나와 시스템 테마 전환까지다. 사용자가 저장한 테마와의 연동, 실제 호스팅에서의 빌드 비용은 별도 확인한다.
+
+### 수식 엔진과 빌드 경고
+
+2026-12-15에 MDX 처리 방식으로 `next-mdx-remote/rsc`를 채택했다. MDX 컴파일러는 글의 구조와 컴포넌트를 처리하고 수식 엔진은 수식 부분만 처리한다. MDX 선택과 수식 엔진 선택은 독립적이다.
+
+#### 수식 하나가 화면에 나오기까지
+
+1. remark-math가 달러 기호로 구분된 수식을 인식한다. 예를 들어 `$x^2$`에서 엔진에 넘길 내용은 `x^2`다.
+2. [공통 플러그인](../../tests/content/plugins.ts)의 rehype-katex가 수식을 HTML과 MathML로 변환한다. 입력을 해석할 수 없을 때도 문서 변환이 계속될 수 있다. 빌드 성공 여부만으로 수식 표시를 판단할 수 없는 이유다.
+3. [진단 처리](../../tests/content/inspect.ts)는 변환 전 원문에서 링크와 HTML, MDX 표현식을 찾는다. 변환 후에는 KaTeX가 남긴 메시지를 합쳐 원문 순서로 정렬한다. 블록 수식의 내부 code 노드에 위치가 없으면 바깥 pre 노드에서 시작 행을 찾는다.
+4. 실험 페이지에서 `[content] diagnostics.mdx:5 katex`는 본문 5행의 수식을 확인하라는 뜻이다. 이 실험에서는 일반 Markdown의 HTML 블록이 내용까지 사라졌고 인라인 HTML에서는 텍스트가 남았다. 직접 작성한 MDX의 `<kbd>K</kbd>`는 표시됐다.
+
+#### 수학과 컴퓨터과학 글에 필요한 문법
+
+[직접 작성한 수식 10개](../../tests/unit/math.test.ts)를 Markdown과 MDX에 각각 넣었다. KaTeX 0.19.1 기본 구성에서 aligned, pmatrix, cases, tag, CD, align은 변환됐고 label, eqref, prooftree, tikzcd는 경고를 남겼다. [공식 지원표](https://katex.org/docs/support_table.html)도 명령별 확인에 유용하다.
+
+수동 번호와 자동 참조의 차이를 예로 들면 `E=mc^2\tag{1}`은 번호 1을 직접 표시한다. 여러 식을 삽입하거나 이동할 때 번호를 다시 계산해 주지는 않는다. `\label{energy}`와 `\eqref{energy}`를 이용한 참조는 서로 다른 수식이 같은 글에 있다는 정보를 처리해야 한다.
+
+| 후보 | 어떤 글에 유용한가 | 확인할 제약 |
+| --- | --- | --- |
+| [MathJax](https://docs.mathjax.org/en/latest/input/tex/index.html) | [자동 번호와 상호 참조](https://docs.mathjax.org/en/latest/input/tex/eqnumbers.html), [bussproofs 증명 트리](https://docs.mathjax.org/en/latest/input/tex/extensions/bussproofs.html) | 전체 LaTeX 문법을 지원하지 않는다. 수식 번호 설정, 확장 로드와 글 단위 참조 확인이 필요하다. |
+| [Temml](https://temml.org/docs/en/supported.html) | 브라우저의 MathML로 표시할 수식 | 참조에는 문서 전체 처리가 필요하다. 브라우저별 조판을 확인해야 한다. |
+| [TikZJax](https://tikzjax.com/) | tikzpicture와 tikzcd를 SVG로 변환하는 별도 그림 처리 | 일반 수식 엔진과 분리해서 평가한다. |
+| [LaTeXML](https://math.nist.gov/~BMiller/LaTeXML/) | 이미 작성한 LaTeX 논문 전체를 HTML이나 MathML로 변환 | 기존 MDX 글 작성 흐름에 별도 변환 단계가 들어간다. 패키지별 차이가 있다. |
+
+[Obsidian의 수식 처리](https://help.obsidian.md/advanced-syntax)와 가까운 대안은 MathJax다. [Node.js에서의 사용](https://docs.mathjax.org/en/latest/server/start.html)도 가능하다. Obsidian과 확장 설정이 다를 수 있으므로 엔진 이름만으로 호환을 보장할 수 없다.
 
 ## 개발 용어집
 

@@ -2,7 +2,11 @@ import { evaluate } from "@mdx-js/mdx";
 import { compileMDX } from "next-mdx-remote/rsc";
 import * as runtime from "react/jsx-runtime";
 import type { ComponentProps } from "react";
-import { remarkPlugins, rehypePlugins } from "../../../content/plugins";
+import {
+  buildOptions,
+  remarkPlugins,
+  rehypePlugins,
+} from "../../../content/plugins";
 import { diagram } from "../../diagram.mjs";
 import { Counter, LiveDiagram } from "../widgets";
 
@@ -55,8 +59,8 @@ export default async function Page({
       );
     },
   };
-  const options = { remarkPlugins, rehypePlugins };
   if (variant.startsWith("remote-")) {
+    const options = buildOptions(source, `${variant}.mdx`);
     const { content } = await compileMDX({
       source,
       components,
@@ -66,7 +70,8 @@ export default async function Page({
   }
   const { default: Content } = await evaluate(source, {
     ...runtime,
-    ...options,
+    remarkPlugins,
+    rehypePlugins,
   });
   return <Content components={components} />;
 }

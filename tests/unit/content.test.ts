@@ -53,28 +53,17 @@ test("duplicate slugs across extensions identify the second file", () => {
   );
 });
 
-test.each(["title", "slug", "description", "date"])(
-  "rejects missing %s",
-  (key) => {
-    const source = sample
-      .split("\n")
-      .filter((line) => !line.startsWith(key + ":"))
-      .join("\n");
-    expect(() => inspect({ "a.md": source })).toThrow("a.md:");
-  },
-);
-
-test("malformed YAML and invalid quoted dates are rejected", () => {
-  for (const date of ["[", "'2026-02-30'"]) {
-    expect(() =>
-      inspect({ "a.md": sample.replace("2026-12-14", date) }),
-    ).toThrow("a.md:");
-  }
+test.each(["title", "slug", "description"])("rejects missing %s", (key) => {
+  const source = sample
+    .split("\n")
+    .filter((line) => !line.startsWith(key + ":"))
+    .join("\n");
+  expect(() => inspect({ "a.md": source })).toThrow("a.md:");
 });
 
-test("documents gray-matter's unresolved unquoted date rollover", () => {
-  const { data } = matter(sample.replace("2026-12-14", "2026-02-30"));
-  expect(data.date).toEqual(new Date("2026-03-02T00:00:00Z"));
+test("malformed YAML identifies the source file", () => {
+  const invalid = sample.replace("extra: ignored", "tags: [");
+  expect(() => inspect({ "a.md": invalid })).toThrow("a.md:");
 });
 
 test.each(["md", "mdx"] as const)(

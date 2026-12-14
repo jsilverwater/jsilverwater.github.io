@@ -3,7 +3,10 @@ import type { Root } from "mdast";
 import { visit } from "unist-util-visit";
 
 export type Inspection = {
-  warnings: { line: number; kind: "wikilink" | "embed" }[];
+  warnings: {
+    line: number | undefined;
+    kind: "wikilink" | "embed" | "raw-html" | "mdx-expression" | "katex";
+  }[];
 };
 
 const tag = z
@@ -35,6 +38,17 @@ export function matchesTag(tags: string[], query: string) {
 // The parser unescapes brackets. Inspect source spans to preserve the distinction.
 export function inspectProse(tree: Root, source: string): Inspection {
   const warnings: Inspection["warnings"] = [];
+  visit(tree, (node) => {
+    if (!node.position) return;
+    const line = node.position.start.line;
+    if (node.type === "html") warnings.push({ line, kind: "raw-html" });
+    if (
+      node.type === "mdxTextExpression" ||
+      node.type === "mdxFlowExpression"
+    ) {
+      warnings.push({ line, kind: "mdx-expression" });
+    }
+  });
   visit(tree, "text", ({ position }) => {
     if (!position) return;
     const text = source.slice(position.start.offset, position.end.offset);

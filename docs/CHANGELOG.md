@@ -1,5 +1,11 @@
 # 변경 기록
 
+## 2026-12-15 · MDX 선택과 수식 검증
+
+- next-mdx-remote/rsc를 채택하고 사용자 요청에 따라 YAML 날짜 전용 테스트를 중단했다. 기존 파서와 필수 항목은 유지했다.
+- Markdown과 MDX에 수식 10종씩을 적용하고 미지원 명령의 경고 위치와 후속 본문 출력을 확인했다. [대안 비교](development/SUMMARY.md#수식-엔진과-빌드-경고)를 학습 문서에 추가했다.
+- 실험 앱에 진단 페이지를 추가했다. Windows에서 Vitest 50건, 기본 Playwright 14건, 별도 정적 빌드 Playwright 18건이 통과했다. Linux CI는 실행하지 않았다.
+
 ## 2026-12-14 · MDX와 Mermaid 정적 빌드 비교
 
 - 독립된 Next.js 실험 앱에서 두 MDX 컴파일 방식과 Mermaid 생성 시점 두 가지를 비교했다. 사용자 결정에 따라 브라우저에서 Mermaid를 실행한다.
