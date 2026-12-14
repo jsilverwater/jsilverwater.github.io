@@ -1,14 +1,11 @@
 export const themeKey = "blog.theme";
 
-export const themes = {
-  light: "Light",
-  dark: "Dark",
-  browser: "Browser settings",
-};
-export type Theme = keyof typeof themes;
+export type Theme = "light" | "dark" | "browser";
 
-export function readTheme(value: string | undefined): Theme {
-  return value === "light" || value === "dark" ? value : "browser";
+export function nextTheme(value: string | undefined): Theme {
+  if (value === "light") return "dark";
+  if (value === "dark") return "browser";
+  return "light";
 }
 
 // Apply a saved choice before first paint. CSS handles the system preference.

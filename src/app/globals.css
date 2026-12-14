@@ -116,42 +116,14 @@ nav a:hover {
 .theme-toggle:hover {
   background: var(--line);
 }
-.theme-toggle svg > * {
+.theme-toggle svg > *,
+.theme-toggle .sr-only > span {
   display: none;
 }
 :root:not([data-theme]) .theme-toggle .monitor,
 :root[data-theme="dark"] .theme-toggle .moon,
 :root[data-theme="light"] .theme-toggle .sun {
   display: block;
-}
-#theme-options:popover-open {
-  display: grid;
-  position: absolute;
-  inset: 84px max(5%, calc(50% - 560px)) auto auto;
-  top: anchor(--masthead bottom);
-  margin: 0;
-  padding: 0.25rem;
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  box-shadow: 0 12px 32px #0002;
-}
-#theme-options button {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 0.625rem 0.875rem;
-  border-radius: 0.5rem;
-  cursor: pointer;
-}
-#theme-options button:hover,
-#theme-options button[aria-pressed="true"] {
-  background: var(--line);
-}
-#theme-options button:focus-visible {
-  outline-offset: -2px;
 }
 .hero {
   align-items: center;
@@ -192,11 +164,6 @@ nav a:hover {
     width: 44px;
     height: 44px;
     cursor: pointer;
-  }
-  #theme-options:popover-open {
-    right: 8px;
-    top: 64px;
-    top: anchor(--masthead bottom);
   }
   #mobile-links:popover-open {
     display: grid;

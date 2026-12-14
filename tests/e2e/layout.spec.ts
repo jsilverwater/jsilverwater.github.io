@@ -43,56 +43,36 @@ test("links and shared layout survive direct requests", async ({
   expect(errors).toEqual([]);
 });
 
-test("theme choices persist and browser settings resume live changes", async ({
+test("one button cycles through three themes without a menu", async ({
   page,
-}, info) => {
+}) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   const body = page.locator("body");
-  const toggle = page.getByRole("button", { name: "Color theme" });
+  const toggle = page.getByRole("button", { name: /Color theme/ });
   const dark = "rgb(23, 23, 23)";
   const light = "rgb(250, 250, 249)";
+  await expect(toggle.locator("svg .monitor")).toBeVisible();
   await expect(body).toHaveCSS("background-color", dark);
-  await page.emulateMedia({ colorScheme: "light" });
-  await expect(body).toHaveCSS("background-color", light);
   await toggle.click();
-  const browser = page.getByRole("button", { name: "Browser settings" });
-  await expect(browser).toHaveAttribute("aria-pressed", "true");
-  await page.screenshot({
-    path: "test-results/theme-" + info.project.name + ".png",
-  });
-  await page.getByRole("button", { name: "Dark" }).click();
-  await expect(browser).toBeHidden();
-  await expect(body).toHaveCSS("background-color", dark);
+  await expect(page.locator(":popover-open")).toHaveCount(0);
+  await expect(toggle.locator("svg .sun")).toBeVisible();
+  await expect(body).toHaveCSS("background-color", light);
   await page.reload();
-  await expect(body).toHaveCSS("background-color", dark);
+  await expect(toggle).toHaveAccessibleName(/Light/);
+  await expect(body).toHaveCSS("background-color", light);
   await toggle.press("Enter");
-  await expect(page.getByRole("button", { name: "Dark" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: "Light" })).toBeFocused();
-  await page.keyboard.press("Enter");
-  await page.emulateMedia({ colorScheme: "dark" });
-  await expect(body).toHaveCSS("background-color", light);
-  await page.reload();
-  await expect(body).toHaveCSS("background-color", light);
-  await toggle.click();
-  await expect(page.getByRole("button", { name: "Light" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  await browser.click();
-  await expect(body).toHaveCSS("background-color", dark);
-  await page.reload();
-  await expect(body).toHaveCSS("background-color", dark);
   await page.emulateMedia({ colorScheme: "light" });
+  await page.reload();
+  await expect(toggle.locator("svg .moon")).toBeVisible();
+  await expect(body).toHaveCSS("background-color", dark);
+  await toggle.press("Space");
+  await expect(toggle.locator("svg .monitor")).toBeVisible();
   await expect(body).toHaveCSS("background-color", light);
-  await toggle.click();
-  await expect(browser).toHaveAttribute("aria-pressed", "true");
-  await page.keyboard.press("Escape");
-  await expect(browser).toBeHidden();
+  await page.reload();
+  await expect(toggle).toHaveAccessibleName(/Browser settings/);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(body).toHaveCSS("background-color", dark);
 });
 
 test("blocked storage still allows a theme change", async ({ page }) => {
@@ -105,7 +85,7 @@ test("blocked storage still allows a theme change", async ({ page }) => {
   );
   await page.goto("/");
   await page.getByRole("button", { name: "Color theme" }).click();
-  await page.getByRole("button", { name: "Dark" }).click();
+  await page.getByRole("button", { name: "Color theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
@@ -124,7 +104,7 @@ test("header controls fit narrow and intermediate widths", async ({ page }) => {
           .querySelector(".search")!
           .getBoundingClientRect();
         const icon = document
-          .querySelector(".theme-toggle .monitor")!
+          .querySelector(".theme-toggle svg .monitor")!
           .getBoundingClientRect();
         return {
           left: search.left - title.right,

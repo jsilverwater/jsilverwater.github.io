@@ -209,7 +209,7 @@ Mermaid는 pre에 원문을 보존해 Shiki 처리와 분리한다. [브라우�
 1. 처음 방문하면 CSS의 color-scheme과 light-dark()가 시스템 설정에 맞는 색을 선택한다.
 2. 사용자가 밝은 테마를 선택하면 [전환 버튼](../../src/components/ThemeToggle.tsx)이 html 요소에 data-theme="light"를 쓰고 localStorage에 blog.theme 값을 저장한다. 저장이 차단돼도 현재 문서에는 속성이 남는다.
 3. 새 문서를 열면 head의 [초기화 스크립트](../../src/lib/theme.ts)가 저장된 light 또는 dark만 복원한다. React가 이벤트를 연결하기 전에 html 속성이 달라질 수 있어 이 요소에만 suppressHydrationWarning을 적용했다.
-4. Browser settings를 선택하면 applyTheme이 data-theme과 blog.theme을 삭제한다. 이때부터 CSS가 브라우저의 색상 설정을 실시간으로 따른다. 메뉴를 열면 readTheme이 현재 속성을 읽고 선택한 항목에 체크 표시와 aria-pressed를 적용한다. [단위 검사](../../tests/unit/theme.test.ts)는 저장된 값과 기본값의 해석을, [브라우저 검사](../../tests/e2e/layout.spec.ts)는 실제 배경색과 저장 후 재방문을 확인한다.
+4. Browser settings를 선택하면 applyTheme이 data-theme과 blog.theme을 삭제한다. 이때부터 CSS가 브라우저의 색상 설정을 실시간으로 따른다. 버튼을 누르면 nextTheme이 현재 속성을 읽고 다음 모드를 반환한다. CSS가 해, 달, 모니터 중 현재 모드에 맞는 아이콘과 화면 낭독기용 이름을 함께 선택한다. [단위 검사](../../tests/unit/theme.test.ts)는 세 모드의 순서를, [브라우저 검사](../../tests/e2e/layout.spec.ts)는 실제 배경색과 저장 후 재방문을 확인한다.
 
 ### 빌드가 성공해도 링크를 눌러 보는 이유
 
