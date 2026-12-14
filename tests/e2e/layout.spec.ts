@@ -1,0 +1,121 @@
+import { test, expect } from "@playwright/test";
+
+test("links and shared layout survive direct requests", async ({
+  page,
+}, info) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("response", (r) => {
+    if (r.status() >= 400) errors.push(r.url());
+  });
+  await page.goto("/");
+  await expect(page.getByRole("searchbox")).toBeDisabled();
+  await expect(page.getByRole("contentinfo")).toBeVisible();
+  await page.screenshot({
+    path: "test-results/" + info.project.name + ".png",
+    fullPage: true,
+  });
+  const menu = page.getByRole("button", { name: "Menu" });
+  await page.keyboard.press("Tab");
+  if (info.project.name === "mobile") {
+    await expect(menu).toBeFocused();
+    await menu.press("Enter");
+    await expect(page.getByRole("link", { name: "About" })).toBeVisible();
+    await page.screenshot({ path: "test-results/menu.png" });
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeFocused();
+    await expect(page.getByRole("link", { name: "About" })).toBeHidden();
+    await menu.click();
+    await page.keyboard.press("Tab");
+  }
+  await expect(page.getByRole("link", { name: "Posts" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { name: "Posts" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("No posts yet.")).toBeVisible();
+  if (info.project.name === "mobile") await menu.click();
+  await page.getByRole("link", { name: "About" }).click();
+  await expect(page.getByRole("main", { name: "About" })).toBeEmpty();
+  await page.reload();
+  await expect(page.getByRole("main", { name: "About" })).toBeVisible();
+  await page.getByRole("link", { name: /home/ }).click();
+  await expect(page).toHaveURL("/");
+  expect(errors).toEqual([]);
+});
+
+test("system changes until a choice is made, then saved choice wins", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  const body = page.locator("body");
+  const toggle = page.getByRole("button", { name: "Toggle color theme" });
+  const dark = "rgb(23, 23, 23)";
+  const light = "rgb(250, 250, 249)";
+  await expect(body).toHaveCSS("background-color", dark);
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(body).toHaveCSS("background-color", light);
+  await toggle.click();
+  await expect(body).toHaveCSS("background-color", dark);
+  await page.reload();
+  await expect(body).toHaveCSS("background-color", dark);
+  await toggle.press("Enter");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(body).toHaveCSS("background-color", light);
+  await page.reload();
+  await expect(body).toHaveCSS("background-color", light);
+});
+
+test("blocked storage still allows a theme change", async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw Error("blocked");
+      },
+    }),
+  );
+  await page.goto("/");
+  await page.getByRole("button", { name: "Toggle color theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-theme",
+    /light|dark/,
+  );
+});
+
+test("header controls fit narrow and intermediate widths", async ({ page }) => {
+  await page.goto("/");
+  for (const width of [320, 390, 760, 768, 1024]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect(page.getByRole("searchbox")).toBeInViewport();
+    expect(
+      await page.evaluate(() => {
+        const boxes = Array.from(
+          document.querySelectorAll("header a,header label, header button"),
+          (el) => el.getBoundingClientRect(),
+        );
+        const logo = document.querySelector(".brand")!.getBoundingClientRect();
+        return (
+          Math.abs(logo.x + logo.width / 2 - innerWidth / 2) < 1 &&
+          boxes
+            .filter((box) => box.width > 0)
+            .every(
+              (box) =>
+                Math.abs(box.y + box.height / 2 - logo.y - logo.height / 2) < 1,
+            ) &&
+          document.documentElement.scrollWidth <= innerWidth &&
+          boxes.every((a, i) =>
+            boxes
+              .slice(i + 1)
+              .every(
+                (b) =>
+                  a.right <= b.left ||
+                  b.right <= a.left ||
+                  a.bottom <= b.top ||
+                  b.bottom <= a.top,
+              ),
+          )
+        );
+      }),
+    ).toBe(true);
+  }
+});

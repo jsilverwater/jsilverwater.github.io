@@ -22,7 +22,7 @@ thumbnail: /images/group-theory.png
 
 - title, date, slug, description은 필수다. lang 기본값은 ko다. thumbnail은 직접 지정하며 생략할 수 있다. 예시 이미지는 포함되어 있지 않다. 날짜는 작성자가 확인한다. 일부 잘못된 날짜는 파서가 다른 날짜로 보정할 수 있다.
 - 확장자에 관계없이 slug는 고유해야 한다. 제목을 바꿔도 기존 링크를 유지하도록 slug 유지를 권장한다. 영문 소문자·숫자·하이픈 제한은 후보이다. 사용하지 않는 YAML 속성은 무시한다.
-- MDX는 직접 작성한 신뢰 가능한 코드만 사용한다. 채택한 next-mdx-remote/rsc의 기본 설정에서는 본문 JavaScript 표현식이 생략된다. 상호작용은 등록한 컴포넌트로 작성한다. 일반 Markdown의 원시 HTML 블록은 내용까지 빠질 수 있으므로 Markdown 문법을 우선 사용한다.
+- MDX는 직접 작성한 신뢰 가능한 코드만 사용한다. 채택한 next-mdx-remote/rsc의 기본 설정에서는 본문 JavaScript 표현식이 생략된다. 상호작용은 등록한 컴포넌트로 작성한다. 일반 Markdown에서는 직접 쓴 HTML을 생략하고 경고한다. HTML 블록은 내용까지 빠질 수 있으므로 Markdown 문법을 우선 사용한다.
 - 분류와 태그 검색에는 YAML의 `tags` 목록만 사용한다. `#` 없이 적고, 생략하거나 빈 목록을 주면 태그가 없다. 본문의 `#군론`은 본문 텍스트로 남는다.
 - [Obsidian 태그 문법](https://help.obsidian.md/tags)처럼 대소문자를 구분하지 않는다. 같은 글에 `Algebra`와 `algebra`가 있으면 첫 표기만 남긴다. 숫자만 있는 값과 공백이 있는 값은 피한다.
 - 위 예제는 `#math`와 `#math/group` 검색에 모두 나타난다. `math` 카테고리를 자동 생성하지 않는다.
