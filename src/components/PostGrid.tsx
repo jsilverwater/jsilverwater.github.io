@@ -1,3 +1,4 @@
+import { categoryUrl } from "../lib/content/tags";
 import { PostLink } from "./PostLink";
 import type { Post } from "../lib/content/posts";
 
@@ -15,10 +16,13 @@ export function PostDate({ date }: { date: string }) {
 }
 
 export function Tags({ tags }: { tags: string[] }) {
+  if (!tags.length) return null;
   return (
-    <ul className="tags" lang="en">
+    <ul className="tags">
       {tags.map((tag) => (
-        <li key={tag}>#{tag}</li>
+        <li key={tag}>
+          <a href={categoryUrl(tag)}>#{tag}</a>
+        </li>
       ))}
     </ul>
   );

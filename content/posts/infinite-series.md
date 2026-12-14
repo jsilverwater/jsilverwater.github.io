@@ -4,7 +4,7 @@ date: "2026-12-03"
 lang: "ko"
 title: "무한히 더해도 1을 넘지 않는 이유"
 description: "한 변의 길이가 1인 정사각형에서 등비급수의 부분합을 읽는다."
-tags: ["Analysis","Series"]
+tags: ["Analysis","Series","math/analysis"]
 thumbnail: "/images/series.svg"
 ---
 

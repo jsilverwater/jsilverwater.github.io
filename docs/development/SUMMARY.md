@@ -273,6 +273,12 @@ src/app/posts/[slug]/page.tsx의 generateStaticParams가 네 개의 slug를 반�
 
 MDX에서 summary가 문단 안쪽에 들어가면 브라우저에서 접힌 내용을 열 수 없었다. 합성 예제는 details의 직접 자식으로 summary를 배치했다. [실제 페이지 검사](../../tests/e2e/articles.spec.ts)는 클릭과 테마 변경, SVG 로드 및 JavaScript를 끈 상태까지 확인한다. Markdown 줄 번호는 YAML 이후 본문 기준이다.
 
+### 하나의 정적 페이지로 태그를 선택하는 방법
+
+[태그 인덱스](../../src/lib/content/tags.ts)는 글 하나에 math와 math/group이 함께 있어도 math 개수를 한 번만 늘린다. 집계에 쓴 상위 경로 중 실제로 적힌 태그만 목록에 넣는다. [Categories](../../src/app/categories/Categories.tsx)는 쿼리의 tag를 읽어 이미 정렬된 목록에서 해당 글만 남긴다. 선택이 없으면 전체 카드 또는 태그만 보여 준다. 글 본문과 파일 경로는 서버에서 제외하고 요약만 전달한다.
+
+기존 카드 제목 링크의 클릭 영역은 카드 전체를 덮는다. 태그 링크를 그보다 위에 배치해 태그를 눌렀을 때 상세 글로 이동하지 않도록 했다. 검색어에 한글이나 슬래시가 들어갈 때도 URLSearchParams로 주소를 조립한다.
+
 ## 개발 용어집
 
 | 용어 | 이 프로젝트에서의 의미 |

@@ -4,7 +4,7 @@ date: "2026-12-12"
 lang: "ko"
 title: "정사각형의 대칭으로 이해하는 군의 연산"
 description: "회전과 반사의 순서를 바꾸면 꼭짓점은 어디로 갈까?"
-tags: ["Algebra","GroupTheory"]
+tags: ["Algebra","GroupTheory","math/algebra"]
 thumbnail: "/images/square.svg"
 ---
 

@@ -353,13 +353,19 @@ header nav a:hover {
   letter-spacing: -0.025em;
   font-weight: 650;
 }
-.post-card a::after {
+.post-card h2 a::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-.post-card:hover h2,
-.post-card:focus-within h2 {
+.tags a {
+  position: relative;
+  z-index: 1;
+  overflow-wrap: anywhere;
+}
+.tags a:hover,
+.post-card h2:hover,
+.post-card h2:focus-within {
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-underline-offset: 0.25em;

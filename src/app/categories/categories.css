@@ -1,0 +1,38 @@
+.tag-index {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-block: 2rem;
+  padding-block-end: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.tag-index a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid var(--line);
+  padding: 0.55rem 0.95rem;
+  border-radius: 2rem;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.tag-index span {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.tag-index a:hover {
+  border-color: var(--ink);
+}
+.tag-index [aria-current] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.category-count {
+  margin-bottom: 1.5rem;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.category-count strong {
+  color: var(--ink);
+}

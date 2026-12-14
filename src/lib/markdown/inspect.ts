@@ -26,14 +26,7 @@ export const yamlTags = z
     return [...unique.values()];
   });
 
-export function matchesTag(tags: string[], query: string) {
-  const key = query.replace(/^#/, "").toLowerCase();
-  if (!key) return false;
-  return tags.some((tag) => {
-    const value = tag.toLowerCase();
-    return value === key || value.startsWith(key + "/");
-  });
-}
+export { matchesTag } from "../content/tags";
 
 // The parser unescapes brackets. Inspect source spans to preserve the distinction.
 export function inspectProse(tree: Root, source: string): Inspection {
