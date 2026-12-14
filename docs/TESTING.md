@@ -75,15 +75,16 @@ Windows 로컬에서 Vitest 58건, 정적 빌드 후 Chromium 22건을 통과했
 
 ## 5단계 디자인 비교
 
-로컬에서만 사용하는 선택 검사다. 비교용 글꼴이 없을 때 프로젝트 루트에서 아래 첫 명령을 실행한다. 임시 폴더는 npm ci를 실행하면 사라질 수 있다.
+로컬 선택 검사다. 승인된 C안의 글꼴은 정적 빌드에 포함되므로 별도 다운로드가 필요 없다.
 
 ```powershell
-npm.cmd install --prefix node_modules/.design-review --ignore-scripts --no-audit --no-fund --no-save --package-lock=false pretendard@1.3.9 @fontsource-variable/geist@5.3.1 @fontsource-variable/jetbrains-mono@5.3.1
 npm.cmd run build
 npx.cmd playwright test --config tests/design/playwright.config.ts
 ```
 
-[비교 검사](../tests/design/review.spec.ts)는 4175번 로컬 포트에서 out 폴더를 제공한다. 홈과 글 목록, 한국어와 영어 상세 글을 각각 390·768·1440px 및 두 테마로 검사한다. 시안마다 가로 넘침을 확인하고 B에서 글꼴 세 개의 로드를 검사한다. C에서 첫 Tab 포커스의 윤곽선을 확인한다. Windows Chromium에서 24건이 통과했다. 비교 페이지에서 72장 모두 디코딩되고 지정한 너비와 일치했다. 실제 모바일 기기와 다른 브라우저의 글꼴 표현은 별도 검수가 필요하다.
+[비교 검사](../tests/design/review.spec.ts)는 4175번 로컬 포트에서 out 폴더를 제공한다. 홈과 글 목록, 한국어와 영어 상세 글을 각각 390·768·1440px 및 두 테마로 검사한다. 시안마다 가로 넘침을 확인하고 C에서 글꼴 세 개의 로드를 검사한다. C에서 첫 Tab 포커스의 윤곽선을 확인한다. Windows Chromium에서 24건이 통과했다. 비교 페이지에서 72장 모두 디코딩되고 지정한 너비와 일치했다. 실제 모바일 기기와 다른 브라우저의 글꼴 표현은 별도 검수가 필요하다.
+
+C안 반영 후 단위 60건, 기본 브라우저 26건, 디자인 24건을 통과했다. 768px 조건 8건을 재검사한 뒤 승인 시안과 비교한 결과 24장 중 22장은 파일이 동일했다. 나머지 두 장은 헤더 내부에서만 각각 84픽셀과 87픽셀이 달랐다. 같은 조건에서도 차이가 난 화면이 바뀌어 원인을 확정하지 않았다.
 
 ## 실행과 기록
 

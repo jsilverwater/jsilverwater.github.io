@@ -235,11 +235,17 @@ src/app/posts/[slug]/page.tsx의 generateStaticParams가 네 개의 slug를 반�
 
 ## 5단계 디자인 비교
 
-[Playwright 검사](../../tests/design/review.spec.ts)는 빌드된 페이지를 열고 브라우저 안에서만 CSS를 추가한다. 먼저 A를 촬영하고, 글꼴을 바꾼 뒤 B를, 폭과 여백도 바꾼 뒤 C를 촬영한다. 브라우저가 글꼴을 가져오는 동안 시스템 글꼴로 먼저 그릴 수 있다. 그래서 document.fonts.load로 글꼴을 확인하고 document.fonts.ready가 끝나야 촬영한다.
+[Playwright 검사](../../tests/design/review.spec.ts)는 빌드된 페이지를 열고 브라우저 안에서만 CSS를 추가한다. C안 채택 후에는 A와 B에만 이전 스타일을 임시로 적용한다. 각 촬영이 끝나면 삽입했던 스타일을 제거해 C는 실제 앱의 CSS로 확인한다. 브라우저가 글꼴을 가져오는 동안 시스템 글꼴로 먼저 그릴 수 있다. 그래서 document.fonts.load로 글꼴을 확인하고 document.fonts.ready가 끝나야 촬영한다.
 
 한글 글은 검수 중에만 제목을 늘리고 KaTeX 수식과 짧은 코드 예제를 추가한다. 390px 화면에서 첫 문단이 A에서 5줄, B에서 4줄이었다. 같은 18px이라도 글꼴이 달라지면 글자 너비와 줄바꿈이 달라진다. B와 C의 차이에는 글자 크기와 여백 등 여러 요인이 함께 작용한다.
 
-[비교 페이지](../../tests/design/index.html)는 선택한 시안, 화면, 너비, 테마로 파일 이름을 조합해 결과 이미지를 보여 준다. 예를 들어 B-ko-390-light.png는 B안의 모바일 한글 라이트 화면이다. 템플릿과 검사는 Git으로 관리하고 생성한 화면과 임시 글꼴은 로컬에만 둔다.
+[비교 페이지](../../tests/design/index.html)는 선택한 시안, 화면, 너비, 테마로 파일 이름을 조합해 결과 이미지를 보여 준다. 예를 들어 B-ko-390-light.png는 B안의 모바일 한글 라이트 화면이다. 생성한 이미지는 로컬에만 둔다.
+
+### C안을 실제 화면에 적용하기
+
+[공통 CSS](../../src/app/globals.css)의 @font-face가 public/fonts의 WOFF2 파일과 글꼴 이름을 연결한다. 본문은 Geist에서 영문을 먼저 찾고 한글은 Pretendard로 표시한다. 코드에는 JetBrains Mono를 먼저 사용한다. font-display: swap은 파일을 내려받는 동안 대체 글꼴로 글을 보여 준다. Pretendard 파일이 약 2MB이므로 첫 방문 시 전송량과 글꼴 전환에 따른 줄바꿈을 추후 측정한다.
+
+본문 크기 1.0625rem은 기본 크기 16px에서 17px이다. 단위 없이 지정한 줄 높이 1.8을 곱하면 한 줄 높이는 30.6px이다. 전체 폭과 본문 폭은 각각 --frame-width와 --reading-width에서 관리한다.
 
 ## 개발 용어집
 

@@ -4,28 +4,16 @@ import { copyFileSync, mkdirSync } from "node:fs";
 import katex from "katex";
 
 const output = resolve("playwright-report/design");
-const fonts = {
-  Geist: "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2",
-  Pretendard: "pretendard/dist/web/variable/woff2/PretendardVariable.woff2",
-  JetBrains:
-    "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
-};
-const fontCSS =
-  Object.keys(fonts)
-    .map(
-      (name) =>
-        `@font-face{font-family:${name};font-weight:100 900;src:url('/review/${name}.woff2') format('woff2')}`,
-    )
-    .join("\n") +
-  "body{font-family: Geist,Pretendard,system-ui,sans-serif} pre code{font-family:JetBrains,monospace}";
-const compact = `
-@media(min-width:761px){.frame{width:min(1180px,90%)}.hero{padding-block:2.5rem}.orbit{width:28%}}
-@media(max-width:760px){.hero{padding-block:1.75rem;gap:1rem}.orbit{width:min(50%,12rem)}}
-.reading{max-width:760px;padding-block:2.5rem}
-.reading p{font-size:17px;line-height:1.8;margin-block:1.2rem}
-.byline{margin-bottom:2rem}
-.hero h1{font-size:clamp(2rem,5vw,4rem)}
-.collection{padding-top:1.75rem}`;
+// Only A and B need overrides. C is the built site.
+const originalLayout = `
+@media(min-width:761px){.frame{width:min(1120px,90%)}.hero{padding-block:4rem}.orbit{width:33%}.hero h1{font-size:clamp(2.4rem,5.25vw,4.4rem)}}
+@media(max-width:760px){.hero{padding-block:2.5rem;gap:2rem}.orbit{width:min(65%,15rem)}.hero h1{font-size:clamp(2rem,8vw,3rem)}}
+.reading{max-width:780px;padding-block:clamp(3rem,7vw,6rem)}
+.reading p{font-size:18px;line-height:1.9;margin-block:1.5rem}
+.byline{margin-bottom:3rem}
+.collection{padding-top:2.5rem}`;
+const systemFonts =
+  "body{font-family:system-ui,sans-serif} pre,code{font-family:ui-monospace,monospace}";
 
 const pages = {
   home: "/",
@@ -44,14 +32,6 @@ for (const colorScheme of ["light", "dark"] as const) {
       test(`${screen} ${width} ${colorScheme}`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 });
         await page.emulateMedia({ colorScheme });
-        for (const [name, file] of Object.entries(fonts)) {
-          await page.route("**/review/" + name + ".woff2", (route) =>
-            route.fulfill({
-              path: resolve("node_modules/.design-review/node_modules", file),
-              contentType: "font/woff2",
-            }),
-          );
-        }
         await page.goto(path);
         if (screen === "ko") {
           await page.route("**/review/math/**", (route) => {
@@ -79,19 +59,24 @@ for (const colorScheme of ["light", "dark"] as const) {
           );
         }
         for (const variant of ["A", "B", "C"]) {
-          if (variant === "B") {
-            await page.addStyleTag({ content: fontCSS });
+          const style =
+            variant === "C"
+              ? null
+              : await page.addStyleTag({
+                  content:
+                    originalLayout + (variant === "A" ? systemFonts : ""),
+                });
+          if (variant === "C") {
             const loaded = await page.evaluate(async () =>
               Promise.all(
-                ["Geist", "Pretendard", "JetBrains"].map(
+                ["Geist", "Pretendard", "JetBrains Mono"].map(
                   async (name) =>
-                    (await document.fonts.load("16px " + name)).length,
+                    (await document.fonts.load('16px "' + name + '"')).length,
                 ),
               ),
             );
             expect(loaded).toEqual([1, 1, 1]);
           }
-          if (variant === "C") await page.addStyleTag({ content: compact });
           await page.evaluate(() => document.fonts.ready);
           await expect(page.locator("header")).toBeVisible();
           expect(
@@ -103,6 +88,9 @@ for (const colorScheme of ["light", "dark"] as const) {
               `${variant}-${screen}-${width}-${colorScheme}.png`,
             ),
             fullPage: true,
+          });
+          await style?.evaluate((el) => {
+            el.parentNode?.removeChild(el);
           });
         }
         await page.keyboard.press("Tab");
