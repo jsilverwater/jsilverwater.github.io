@@ -1,3 +1,4 @@
+// Original four samples serve as a migration reference for browser assertions.
 export type Post = {
   slug: string;
   title: string;

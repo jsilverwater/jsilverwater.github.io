@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { posts } from "../../src/lib/prototype";
+import { posts } from "../content/prototype";
 
 test("recent cards, full list and responsive layout", async ({
   page,
@@ -57,9 +57,8 @@ test("static posts open directly and adjacent links follow chronology", async ({
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       post.title,
     );
-    await expect(page.getByRole("article").locator("p")).toHaveText(
-      post.paragraphs,
-    );
+    for (const paragraph of post.paragraphs)
+      await expect(page.locator(".prose")).toContainText(paragraph);
     const previous = page.getByRole("link", { name: /Previous/ });
     const next = page.getByRole("link", { name: /Next →/ });
     if (i === 0) await expect(next).toHaveCount(0);

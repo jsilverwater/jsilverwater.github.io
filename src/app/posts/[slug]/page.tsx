@@ -1,15 +1,19 @@
+import "katex/dist/katex.min.css";
+import "./article.css";
+import { renderArticle } from "../../../lib/markdown/render";
+import { Diagrams } from "../../../components/Diagrams";
 import { PostLink } from "../../../components/PostLink";
 import { notFound } from "next/navigation";
-import { posts } from "../../../lib/prototype";
+import { getPosts } from "../../../lib/content/posts";
 import { PostDate, Tags } from "../../../components/PostGrid";
 
 export function generateStaticParams() {
-  return posts.map(({ slug }) => ({ slug }));
+  return getPosts().map(({ slug }) => ({ slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
 
-async function findPost(params: Props["params"]) {
+async function findPost(params: Props["params"], posts = getPosts()) {
   const { slug } = await params;
   return posts.find((post) => post.slug === slug) ?? notFound();
 }
@@ -20,7 +24,8 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function PostPage({ params }: Props) {
-  const post = await findPost(params);
+  const posts = getPosts();
+  const post = await findPost(params, posts);
   const index = posts.indexOf(post);
   const older = posts[index + 1];
   const newer = posts[index - 1];
@@ -32,9 +37,10 @@ export default async function PostPage({ params }: Props) {
           <PostDate date={post.date} />
           <Tags tags={post.tags} />
         </div>
-        {post.paragraphs.map((text) => (
-          <p key={text}>{text}</p>
-        ))}
+        <div className="prose" data-pagefind-body>
+          {await renderArticle(post)}
+        </div>
+        {post.content.includes("mermaid") && <Diagrams />}
       </article>
       <nav aria-label="Adjacent posts" className="adjacent">
         {older && (

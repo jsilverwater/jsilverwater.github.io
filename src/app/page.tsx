@@ -2,9 +2,10 @@ import { existsSync } from "node:fs";
 import { Hero } from "../components/Hero";
 import { PostLink } from "../components/PostLink";
 import { PostGrid } from "../components/PostGrid";
-import { posts } from "../lib/prototype";
+import { getPosts } from "../lib/content/posts";
 import { Orbit } from "../components/Orbit";
 export default function Home() {
+  const posts = getPosts();
   const photo = existsSync("public/images/hero.jpg")
     ? "/images/hero.jpg"
     : undefined;

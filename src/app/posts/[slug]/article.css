@@ -1,0 +1,85 @@
+.prose h2,
+.prose h3 {
+  font-weight: 650;
+  line-height: 1.35;
+  margin-block: 2em 0.75em;
+  letter-spacing: -0.025em;
+}
+.prose h2 {
+  font-size: 1.65rem;
+}
+.prose h3 {
+  font-size: 1.3rem;
+}
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.prose img {
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: 0.5rem;
+}
+.prose img[src^="/generated/tikz-"] {
+  background: white;
+  padding: 1rem;
+  min-width: min(14rem, 100%);
+}
+.prose .katex-display,
+.prose pre,
+.prose table {
+  overflow-x: auto;
+}
+.prose .katex-display {
+  padding-block: 0.4rem;
+}
+.prose .expressive-code {
+  margin-block: 1.5rem;
+  word-break: normal;
+  --ec-codeFontFml: var(--font-code);
+}
+.prose table {
+  display: block;
+  border-collapse: collapse;
+}
+.prose th,
+.prose td {
+  border: 1px solid var(--line);
+  padding: 0.6rem;
+}
+.prose ol,
+.prose ul {
+  list-style: revert;
+  padding-inline-start: 1.6rem;
+  line-height: 1.8;
+}
+.prose summary {
+  cursor: pointer;
+}
+.prose blockquote,
+.prose [data-callout],
+.prose details {
+  margin-block: 1.4rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--line) 38%, transparent);
+}
+.prose [data-callout] header,
+.prose summary {
+  font-weight: 600;
+  border: 0;
+}
+.prose [data-callout] p {
+  margin-block: 0.6rem 0;
+}
+.prose hr {
+  margin: 2rem auto;
+  border-color: var(--line);
+}
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  background: var(--line);
+  border-radius: 0.25em;
+  font-size: 0.9em;
+}

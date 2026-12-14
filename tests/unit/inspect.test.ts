@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { matchesTag, type Inspection } from "../content/inspect";
+import { matchesTag, type Inspection } from "../../src/lib/markdown/inspect";
 import { renderFixture } from "../content/render";
 
 test("Markdown omits raw HTML while preserving ordinary Markdown", async () => {

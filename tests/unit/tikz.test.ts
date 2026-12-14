@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { unified } from "unified";
 import parse from "remark-parse";
-import { replaceTikz } from "../content/tikz";
+import { replaceTikz } from "../../src/lib/markdown/tikz";
 import { renderFixture } from "../content/render";
 import { article } from "../export/tikz-fixture.mjs";
 

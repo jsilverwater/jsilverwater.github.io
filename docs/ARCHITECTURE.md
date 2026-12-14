@@ -1,10 +1,10 @@
 # 정적 사이트의 구조
 
-현재 src/app의 공통 헤더·푸터·테마와 홈, Posts, 상세 페이지와 About, 정적 출력 설정을 구현했다. 4단계에서는 src/lib/prototype.ts의 합성 데이터로 정적 경로와 탐색을 검증한다. 아래 파일 기반 콘텐츠 처리와 검색 흐름은 계획이다. Next.js App Router, React, TypeScript, Tailwind CSS와 CSS Variables로 구성한다. 요청 시 실행하는 애플리케이션 서버나 DB는 두지 않는다.
+현재 src/app의 공통 헤더·푸터·테마와 홈, Posts, 상세 페이지와 About, 정적 출력 설정을 구현했다. 공개 글은 src/lib/content에서 읽는다. 검색 흐름은 검증 대상이다. Next.js App Router, React, TypeScript, Tailwind CSS와 CSS Variables로 구성한다. 요청 시 실행하는 애플리케이션 서버나 DB는 두지 않는다.
 
 ## 빌드에서 브라우저까지
 
-1. src/lib/content 후보 모듈이 Node fs로 공개 글만 읽고 gray-matter로 본문과 YAML을 분리한다. src/lib/validation에서 Zod로 개별 속성을 검사하고 전체 글을 모아 slug 중복을 찾는다. 태그 인덱스는 YAML tags에서만 만든다. 상위 검색은 경로가 일치하거나 검색어 다음에 슬래시가 오는 경우에만 하위 글을 포함한다.
+1. src/lib/content 모듈이 Node fs로 공개 글만 읽고 gray-matter로 본문과 YAML을 분리한다. src/lib/content/posts.ts에서 Zod로 개별 속성을 검사하고 전체 글을 모아 slug 중복을 찾는다. 태그 인덱스는 YAML tags에서만 만든다. 상위 검색은 경로가 일치하거나 검색어 다음에 슬래시가 오는 경우에만 하위 글을 포함한다.
 2. src/lib/markdown에서 Unified, Remark, Rehype, remark-gfm으로 Markdown을 처리한다. 문법 트리에서 미지원 구문을 탐지하고 remark-math와 rehype-katex, Expressive Code와 Shiki를 적용한다. MDX는 next-mdx-remote/rsc의 compileMDX로 처리한다. 두 컴파일 방식은 [정적 빌드 실험](development/SUMMARY.md#mdx와-mermaid-정적-빌드-비교)에서 검증했다. 일반 Markdown의 원시 HTML은 생략하고 경고한다. 직접 작성한 MDX의 JSX는 유지한다.
 3. src/app 페이지는 정렬한 글과 태그 관계를 받아 src/components의 공통 UI를 구성한다. generateStaticParams로 상세 경로를 열거하고 output 설정을 "export"로 지정한다. [정적 내보내기 제약](https://nextjs.org/docs/app/guides/static-exports)에 맞춰 서버 이미지 최적화와 요청별 처리에 의존하지 않는다.
 4. next build가 생성한 out/을 대상으로 pagefind --site out을 시험한다. 글 본문만 검색 대상으로 지정하고 공통 탐색과 이전·다음 링크가 결과에 섞이지 않는지 확인한다.
@@ -12,9 +12,9 @@
 
 ## 수식과 그림의 처리 경계
 
-2단계 실험에서는 [수식 모듈](../tests/content/math.ts)이 달러 기호로 감싼 수식의 구문 분석, KaTeX 렌더링, 경고 수집을 담당한다. [TikZ 플러그인](../tests/content/tikz.ts)은 인식한 코드 블록을 이미지로 바꾸고 [SVG 생성기](../tests/content/tikz-svg.mjs)는 Node.js에서 그림을 만든다. TikZ 블록 안의 수식까지 이 생성기가 처리한다. 나머지 코드는 기존 Mermaid와 Shiki 경로를 유지한다.
+현재 [수식 모듈](../src/lib/markdown/math.ts)이 달러 기호로 감싼 수식의 구문 분석, KaTeX 렌더링, 경고 수집을 담당한다. [TikZ 플러그인](../src/lib/markdown/tikz.ts)은 인식한 코드 블록을 이미지로 바꾸고 [SVG 생성기](../src/lib/markdown/tikz-svg.mjs)는 Node.js에서 그림을 만든다. TikZ 블록 안의 수식까지 이 생성기가 처리한다. 나머지 코드는 기존 Mermaid와 Shiki 경로를 유지한다.
 
-실험용 빌드는 글 한 편에서 그림을 먼저 수집하고 Next.js 정적 빌드 전에 SVG를 준비한다. 향후 공개 글을 연결할 때는 MDX의 JSX 안에 있는 코드까지 포함해 수집과 실제 렌더링이 같은 문법으로 블록을 찾는지 확인한다.
+[준비 스크립트](../scripts/prepare.mjs)는 MD와 MDX에 맞는 파서로 TikZ를 수집해 실행 전 public/generated에 기록한다. 이전 빌드가 만든 SVG 중 글에서 빠지고 내용 해시가 그대로인 파일만 로컬 캐시로 옮긴다. Mermaid는 해당 글에서 브라우저 스크립트가 로드되며 테마 변경에 따라 다시 그린다.
 
 ## 검색 경계
 

@@ -14,8 +14,9 @@
 5. [4단계 게시글 프로토타입](#4단계-게시글-프로토타입)
 6. [5단계 디자인 비교](#5단계-디자인-비교)
    - [첫 화면 높이와 스크롤](#첫-화면-높이와-스크롤)
-7. [개발 용어집](#개발-용어집)
-8. [학습 기록 양식](#학습-기록-양식)
+7. [6단계 콘텐츠 시스템](#6단계-콘텐츠-시스템)
+8. [개발 용어집](#개발-용어집)
+9. [학습 기록 양식](#학습-기록-양식)
 
 ## 전체 흐름
 
@@ -115,7 +116,7 @@ echo "row 8"
 
 [글 작성 예시](../CONTENT.md)에서 `tags: [Algebra, 군론, math/group]`을 읽으면 세 항목이 글의 태그가 된다. 본문에 `#수학`을 추가해도 이 목록은 바뀌지 않는다. 본문 검색과 태그 검색은 서로 다른 데이터를 사용한다.
 
-[yamlTags와 matchesTag](../../tests/content/inspect.ts)는 두 작업을 분리한다. 먼저 Zod가 목록을 검사하고 Map에 소문자를 키로 저장해 처음 만난 표기를 유지한다. 다음으로 검색할 때만 아래 식을 적용한다.
+[yamlTags와 matchesTag](../../src/lib/markdown/inspect.ts)는 두 작업을 분리한다. 먼저 Zod가 목록을 검사하고 Map에 소문자를 키로 저장해 처음 만난 표기를 유지한다. 다음으로 검색할 때만 아래 식을 적용한다.
 
 ```ts
 return value === key || value.startsWith(key + "/");
@@ -125,7 +126,7 @@ return value === key || value.startsWith(key + "/");
 
 ### 콜아웃과 문법 경고
 
-[콜아웃 변환](../../tests/content/extensions.ts)은 인용문의 첫 줄을 읽는다. `[!FAQ]-`는 닫힌 details, `[!tip]+`는 열린 details로 바꾸고 제목은 summary에 넣는다. 브라우저가 기본적으로 지원하는 요소라 열림 상태를 React로 별도 관리할 필요가 없다. [중첩 예제](../../tests/e2e/callouts.spec.ts)는 키보드로 부모를 열고 자식을 클릭해 닫아도 부모 본문이 보이는지 확인한다.
+[콜아웃 변환](../../src/lib/markdown/extensions.ts)은 인용문의 첫 줄을 읽는다. `[!FAQ]-`는 닫힌 details, `[!tip]+`는 열린 details로 바꾸고 제목은 summary에 넣는다. 브라우저가 기본적으로 지원하는 요소라 열림 상태를 React로 별도 관리할 필요가 없다. [중첩 예제](../../tests/e2e/callouts.spec.ts)는 키보드로 부모를 열고 자식을 클릭해 닫아도 부모 본문이 보이는지 확인한다.
 
 Mermaid는 pre에 원문을 보존해 Shiki 처리와 분리한다. [브라우저 검사](../../tests/e2e/diagram.spec.ts)에서는 기본 수식과 두 노드의 SVG 생성을 확인했다.
 
@@ -140,13 +141,13 @@ Mermaid는 pre에 원문을 보존해 Shiki 처리와 분리한다. [브라우�
 프로젝트 루트에서 `npm.cmd run test:export`를 실행한다. 같은 글을 두 가지 방식으로 컴파일하고 각 방식에서 두 가지 그림 생성 시점을 비교한다. 모든 실험 파일은 tests/export/ 아래에 있다. 기존 홈과 게시용 out/에는 실험 페이지를 추가하지 않는다.
 
 1. [준비 스크립트](../../tests/export/prepare.mjs)가 Playwright로 Chromium을 열어 같은 흐름도를 라이트와 다크 SVG로 저장한다. 브라우저 생성 방식의 비교를 위해 설치된 Mermaid 스크립트도 복사한다.
-2. [실험 페이지](../../tests/export/app/[variant]/page.tsx)의 generateStaticParams가 네 경로를 열거한다. remote는 로컬 문자열을 next-mdx-remote/rsc의 compileMDX에 전달한다. direct는 @mdx-js/mdx의 evaluate에 React JSX 실행 환경을 직접 전달한다. 두 경로 모두 [공통 플러그인](../../tests/content/plugins.ts)을 사용하며 외부 글은 읽지 않는다.
+2. [실험 페이지](../../tests/export/app/[variant]/page.tsx)의 generateStaticParams가 네 경로를 열거한다. remote는 로컬 문자열을 next-mdx-remote/rsc의 compileMDX에 전달한다. direct는 @mdx-js/mdx의 evaluate에 React JSX 실행 환경을 직접 전달한다. 두 경로 모두 [공통 플러그인](../../src/lib/markdown/plugins.ts)을 사용하며 외부 글은 읽지 않는다.
 3. static은 picture와 source를 사용한다. 시스템 테마에 따라 브라우저가 SVG를 고르므로 JavaScript가 꺼져도 그림이 남는다. live는 [클라이언트 컴포넌트](../../tests/export/app/widgets.tsx)가 Mermaid를 로드하고 그림을 그린다. 테마가 바뀌면 다시 그리며 이전 요청이 늦게 끝나도 최신 그림을 덮어쓰지 않도록 순번을 비교한다.
 4. [비교 테스트](../../tests/export/comparison.spec.ts)는 HTML의 한글 제목과 수식, 코드 제목과 추가·삭제 행, 접힌 콜아웃, 클릭 후 숫자가 증가하는 버튼을 확인한다. 테마를 바꾼 뒤 이미지 주소와 그림의 스크린샷이 모두 바뀌는지 확인한다.
 
 **실험에서 발견한 문제**
 
-- Markdown 문단 처리 중 줄 앞 공백이 사라졌다. [변환 코드](../../tests/content/extensions.ts)에서 원래 코드 문자열을 HTML 트리의 텍스트 노드로 직접 넘기고 단위 테스트로 들여쓰기와 특수문자를 검사한다.
+- Markdown 문단 처리 중 줄 앞 공백이 사라졌다. [변환 코드](../../src/lib/markdown/extensions.ts)에서 원래 코드 문자열을 HTML 트리의 텍스트 노드로 직접 넘기고 단위 테스트로 들여쓰기와 특수문자를 검사한다.
 - 정적 HTML에 버튼이 먼저 보이더라도 React가 이벤트를 연결하기 전에는 클릭이 동작하지 않을 수 있다. 이 연결 과정을 하이드레이션이라고 부른다. 예제는 연결 전까지 버튼을 비활성화한다.
 - 일부 브라우저에서 버튼이 계속 비활성화됐다. 요청 로그에 CSS와 JavaScript 연결 거절이 나타났고 [로컬 서버](../../tests/export/serve.py)의 대기열을 5에서 128로 늘린 뒤 다시 확인했다.
 
@@ -159,8 +160,8 @@ Mermaid는 pre에 원문을 보존해 Shiki 처리와 분리한다. [브라우�
 #### 수식 하나가 화면에 나오기까지
 
 1. remark-math가 달러 기호로 구분된 수식을 인식한다. 예를 들어 `$x^2$`에서 엔진에 넘길 내용은 `x^2`다.
-2. [공통 플러그인](../../tests/content/plugins.ts)의 rehype-katex가 수식을 HTML과 MathML로 변환한다. 입력을 해석할 수 없을 때도 문서 변환이 계속될 수 있다. 빌드 성공 여부만으로 수식 표시를 판단할 수 없는 이유다.
-3. [진단 처리](../../tests/content/inspect.ts)는 변환 전 원문에서 링크와 HTML, MDX 표현식을 찾는다. 변환 후에는 KaTeX가 남긴 메시지를 합쳐 원문 순서로 정렬한다. 블록 수식의 내부 code 노드에 위치가 없으면 바깥 pre 노드에서 시작 행을 찾는다.
+2. [공통 플러그인](../../src/lib/markdown/plugins.ts)의 rehype-katex가 수식을 HTML과 MathML로 변환한다. 입력을 해석할 수 없을 때도 문서 변환이 계속될 수 있다. 빌드 성공 여부만으로 수식 표시를 판단할 수 없는 이유다.
+3. [진단 처리](../../src/lib/markdown/inspect.ts)는 변환 전 원문에서 링크와 HTML, MDX 표현식을 찾는다. 변환 후에는 KaTeX가 남긴 메시지를 합쳐 원문 순서로 정렬한다. 블록 수식의 내부 code 노드에 위치가 없으면 바깥 pre 노드에서 시작 행을 찾는다.
 4. 실험 페이지에서 `[content] diagnostics.mdx:5 katex`는 본문 5행의 수식을 확인하라는 뜻이다. 이 실험에서는 일반 Markdown의 HTML 블록이 내용까지 사라졌고 인라인 HTML에서는 텍스트가 남았다. 직접 작성한 MDX의 `<kbd>K</kbd>`는 표시됐다.
 
 #### 수학과 컴퓨터과학 글에 필요한 문법
@@ -182,12 +183,12 @@ Mermaid는 pre에 원문을 보존해 Shiki 처리와 분리한다. [브라우�
 
 같은 글에서 본문의 `$a^2+b^2=c^2$`는 KaTeX가, 삼각형의 변에 쓰는 `$a$`는 TikZ가 그린다. 파서가 먼저 코드 블록을 분리하기 때문에 블록 안의 달러 기호를 수식 플러그인에서 다시 처리하지 않는다.
 
-1. [준비 스크립트](../../tests/export/prepare.mjs)가 [합성 예제](../../tests/export/tikz-fixture.mjs)를 문서 트리로 읽는다. [replaceTikz](../../tests/content/tikz.ts)는 언어가 tikz인 블록을 찾아 코드 본문으로 SHA-256 해시를 계산한다. 파일 이름에 설명을 넣지 않으므로 그림이 같으면 서로 다른 설명을 붙여도 파일 하나를 공유한다.
-2. [writeTikzImages](../../tests/content/tikz-svg.mjs)는 Map에 모은 그림을 차례로 변환한다. [node-tikzjax](https://github.com/prinsss/node-tikzjax)는 내부 실행 상태를 공유하므로 동시에 여러 변환을 시작하지 않는다. 생성기는 문서 환경을 덧붙여 TeX를 실행하고 출력한 SVG에 이 예제가 사용한 글꼴을 포함한다.
+1. [준비 스크립트](../../tests/export/prepare.mjs)가 [합성 예제](../../tests/export/tikz-fixture.mjs)를 문서 트리로 읽는다. [replaceTikz](../../src/lib/markdown/tikz.ts)는 언어가 tikz인 블록을 찾아 코드 본문으로 SHA-256 해시를 계산한다. 파일 이름에 설명을 넣지 않으므로 그림이 같으면 서로 다른 설명을 붙여도 파일 하나를 공유한다.
+2. [writeTikzImages](../../src/lib/markdown/tikz-svg.mjs)는 Map에 모은 그림을 차례로 변환한다. [node-tikzjax](https://github.com/prinsss/node-tikzjax)는 내부 실행 상태를 공유하므로 동시에 여러 변환을 시작하지 않는다. 생성기는 문서 환경을 덧붙여 TeX를 실행하고 출력한 SVG에 이 예제가 사용한 글꼴을 포함한다.
 3. Next.js가 [실험 페이지](../../tests/export/app/tikz/page.tsx)를 생성할 때 같은 해시로 이미지 주소를 만든다. 브라우저는 정적 파일을 불러온다. 이 과정에는 사용자 브라우저의 TeX 실행이나 외부 글꼴 요청이 필요 없다.
 4. [단위 검사](../../tests/unit/tikz.test.ts)는 MD와 MDX의 분기, 중복 처리, 일반 코드 유지 여부를 확인한다. [브라우저 검사](../../tests/export/tikz.spec.ts)는 JavaScript를 켜고 끈 상태에서 그림과 글자, 수식, 코드가 함께 표시되는지 확인한다.
 
-**나중에 엔진을 바꾼다면** 일반 수식은 [math.ts](../../tests/content/math.ts)의 렌더러와 진단 처리, 글꼴 CSS 및 해당 테스트를 먼저 살핀다. TikZ는 SVG 생성기가 교체 지점이다. 같은 코드 펜스와 SVG 주소 규칙을 유지하면 작성한 글을 다시 편집할 필요가 줄어든다. 서로 다른 엔진의 지원 명령이나 수식 간 참조 방식까지 자동으로 일치하지는 않는다.
+**나중에 엔진을 바꾼다면** 일반 수식은 [math.ts](../../src/lib/markdown/math.ts)의 렌더러와 진단 처리, 글꼴 CSS 및 해당 테스트를 먼저 살핀다. TikZ는 SVG 생성기가 교체 지점이다. 같은 코드 펜스와 SVG 주소 규칙을 유지하면 작성한 글을 다시 편집할 필요가 줄어든다. 서로 다른 엔진의 지원 명령이나 수식 간 참조 방식까지 자동으로 일치하지는 않는다.
 
 **실습과 한계** 아래 실험은 루트에서 `npm.cmd run test:export`로 재현한다. tests/export/out/generated/에서 글꼴 포함 SVG 두 개를 확인할 수 있다. 삼각형은 43,969바이트, 가환도표는 44,796바이트였다. 파일 공유 범위는 한 번의 실험 빌드다. 실제 글의 대량 변환 비용, 한글을 포함한 도형 내부 라벨, 잘못된 TeX 처리 정책, 다른 TikZ 라이브러리는 아직 검증하지 않았다. 실험에서는 선 색상을 보존하기 위해 두 테마 모두 그림 배경을 흰색으로 두었다.
 
@@ -222,7 +223,7 @@ Mermaid는 pre에 원문을 보존해 Shiki 처리와 분리한다. [브라우�
 
 ### 한 목록으로 두 화면 만들기
 
-[합성 데이터](../../src/lib/prototype.ts)의 newestFirst는 배열을 복사해 YYYY-MM-DD 문자열이 큰 날짜부터 배치한다. [홈](../../src/app/page.tsx)은 slice(0, 3)으로 앞의 세 편만, [Posts](../../src/app/posts/page.tsx)는 전체 배열을 같은 [PostGrid](../../src/components/PostGrid.tsx)에 전달한다. 원본을 변경하지 않으므로 홈에서 세 편을 골라도 목록에는 네 편이 남는다.
+[합성 데이터](../../tests/content/prototype.ts)의 newestFirst는 배열을 복사해 YYYY-MM-DD 문자열이 큰 날짜부터 배치한다. [홈](../../src/app/page.tsx)은 slice(0, 3)으로 앞의 세 편만, [Posts](../../src/app/posts/page.tsx)는 전체 배열을 같은 [PostGrid](../../src/components/PostGrid.tsx)에 전달한다. 원본을 변경하지 않으므로 홈에서 세 편을 골라도 목록에는 네 편이 남는다.
 
 D20에 따라 홈에서 Projects 섹션과 전용 CSS를 제거했다. 홈과 목록은 같은 카드 컴포넌트를 계속 사용한다.
 
@@ -257,6 +258,20 @@ src/app/posts/[slug]/page.tsx의 generateStaticParams가 네 개의 slug를 반�
 스크롤 거리를 히어로 높이의 75%와 페이지의 최대 스크롤 거리 중 작은 값으로 나누고 0~1 사이로 제한한다. 1에서 이 진행률을 빼면 불투명도가 된다. CSS 변수만 갱신하므로 스크롤할 때마다 React가 글 목록을 다시 그릴 필요가 없다. 페이지를 떠날 때 관찰과 이벤트 등록을 해제한다.
 
 사진에 background-size: cover를 쓰면 가로세로에 같은 배율을 적용한다. 예를 들어 1600×900 사진으로 390×779 영역을 채우려면 세로를 779px에 맞춰 가로를 약 1385px로 만든다. 가운데 390px만 보여 양쪽에서 약 497px씩 잘린다. 반대로 영역이 사진보다 넓으면 위아래가 잘린다.
+
+## 6단계 콘텐츠 시스템
+
+### 파일에서 정적 HTML까지
+
+이제 [공개 글 폴더](../../content/posts)의 각 파일이 글 한 편이다. [수집기](../../src/lib/content/sources.ts)가 파일을 읽고 [로더](../../src/lib/content/posts.ts)가 gray-matter로 YAML과 본문을 나눈다. Zod는 필요한 속성만 추린다. 앞서 나온 slug를 Map에 파일명과 함께 기록해 두 글의 경로가 충돌하면 양쪽 파일을 알려 준다. 목록과 상세 화면이 같은 최신순 배열을 사용하므로 인접 글도 같은 규칙으로 정해진다.
+
+[본문 렌더러](../../src/lib/markdown/render.tsx)는 Markdown에서 문법 트리를 HTML로 바꾸고 MDX에서는 compileMDX로 React 요소를 얻는다. 차이가 나는 단계 앞뒤로 [공통 플러그인](../../src/lib/markdown/plugins.ts)을 연결했다. 예를 들어 수식은 두 형식에서 동일하게 KaTeX를 거친다. MDX는 직접 관리하는 신뢰한 코드에만 사용한다.
+
+### 그림은 언제 만들어질까
+
+[빌드 준비](../../scripts/prepare.mjs)는 TikZ를 한 번씩 실행하고 결과를 해시 이름의 SVG로 저장한다. 같은 그림을 여러 번 참조해도 파일은 하나다. [Diagrams](../../src/components/Diagrams.tsx)는 Mermaid 원문을 브라우저에서 그린다. 사용자가 테마를 선택하면 html 속성 변경을 감지하고 브라우저 설정은 matchMedia로 감지한다. 렌더링 요청마다 번호를 붙여 이전 결과가 늦게 도착하더라도 새 테마의 그림을 덮어쓰지 않게 했다.
+
+MDX에서 summary가 문단 안쪽에 들어가면 브라우저에서 접힌 내용을 열 수 없었다. 합성 예제는 details의 직접 자식으로 summary를 배치했다. [실제 페이지 검사](../../tests/e2e/articles.spec.ts)는 클릭과 테마 변경, SVG 로드 및 JavaScript를 끈 상태까지 확인한다. Markdown 줄 번호는 YAML 이후 본문 기준이다.
 
 ## 개발 용어집
 

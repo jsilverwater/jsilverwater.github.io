@@ -6,7 +6,7 @@ import {
   buildOptions,
   remarkPlugins,
   rehypePlugins,
-} from "../../../content/plugins";
+} from "../../../../src/lib/markdown/plugins";
 import { diagram } from "../../diagram.mjs";
 import { Counter, LiveDiagram } from "../widgets";
 

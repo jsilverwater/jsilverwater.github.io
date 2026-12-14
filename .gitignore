@@ -10,3 +10,5 @@ next-env.d.ts
 *.log
 .vercel/
 tests/export/public/generated/
+/public/generated/
+/.content-cache/

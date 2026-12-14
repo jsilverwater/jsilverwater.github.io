@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import type { Inspection } from "../content/inspect";
+import type { Inspection } from "../../src/lib/markdown/inspect";
 import { renderFixture } from "../content/render";
 
 const valid = [

@@ -4,12 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/prepare.mjs",
+    "prebuild": "node scripts/prepare.mjs",
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "preview": "python -m http.server 4173 --bind 127.0.0.1 --directory out",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
-    "format:check": "prettier --check src tests *.config.ts *.mjs package.json tsconfig.json",
+    "format:check": "prettier --check src tests scripts *.config.ts *.mjs package.json tsconfig.json",
     "test": "vitest run",
     "test:e2e": "npm run build && playwright test",
     "test:export": "node tests/export/prepare.mjs && next build tests/export && playwright test --config tests/export/playwright.config.ts"

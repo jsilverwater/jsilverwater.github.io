@@ -1,20 +1,7 @@
-import { yamlTags, matchesTag } from "../content/inspect";
+import { matchesTag } from "../../src/lib/markdown/inspect";
 import { renderFixture } from "../content/render";
-import matter from "gray-matter";
-import { z } from "zod";
+import { readPosts as inspect } from "../../src/lib/content/posts";
 import { expect, test } from "vitest";
-
-const required = z.string().trim().min(1);
-const metadata = z.object({
-  tags: yamlTags,
-  title: required,
-  slug: required,
-  date: z.union([z.date(), z.iso.date()]),
-  description: required,
-  lang: required.default("ko"),
-  thumbnail: required.optional(),
-});
-
 const sample = `---
 title: 군론
 date: 2026-12-14
@@ -23,23 +10,6 @@ slug: group-theory
 extra: ignored
 ---
 # 군론`;
-
-function inspect(files: Record<string, string>) {
-  const slugs = new Set<string>();
-  return Object.entries(files).map(([path, source]) => {
-    try {
-      if (!/^---\r?\n/.test(source)) throw Error("Expected YAML");
-      const { data, content } = matter(source);
-      const post = metadata.parse(data);
-      if (slugs.has(post.slug)) throw Error("Duplicate slug");
-      slugs.add(post.slug);
-      return { ...post, content };
-    } catch (cause) {
-      const message = cause instanceof Error ? cause.message : String(cause);
-      throw new Error(`${path}: ${message}`, { cause });
-    }
-  });
-}
 
 test("metadata defaults to ko and discards unused properties", () => {
   const [post] = inspect({ "a.md": sample });

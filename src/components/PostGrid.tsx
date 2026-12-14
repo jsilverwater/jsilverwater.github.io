@@ -1,5 +1,5 @@
 import { PostLink } from "./PostLink";
-import type { Post } from "../lib/prototype";
+import type { Post } from "../lib/content/posts";
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",

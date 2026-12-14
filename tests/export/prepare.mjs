@@ -5,8 +5,8 @@ import { unified } from "unified";
 import parse from "remark-parse";
 import gfm from "remark-gfm";
 import math from "remark-math";
-import { replaceTikz } from "../content/tikz.ts";
-import { writeTikzImages } from "../content/tikz-svg.mjs";
+import { replaceTikz } from "../../src/lib/markdown/tikz.ts";
+import { writeTikzImages } from "../../src/lib/markdown/tikz-svg.mjs";
 import { article } from "./tikz-fixture.mjs";
 
 const dir = "tests/export/public/generated";

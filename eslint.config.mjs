@@ -10,6 +10,7 @@ export default defineConfig([
     "**/out/**",
     "**/next-env.d.ts",
     "tests/export/public/generated/**",
+    "public/generated/**",
     "playwright-report/**",
     "test-results/**",
   ]),

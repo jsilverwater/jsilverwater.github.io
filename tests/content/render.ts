@@ -5,9 +5,9 @@ import stringify from "rehype-stringify";
 import parse from "remark-parse";
 import rehype from "remark-rehype";
 import { unified } from "unified";
-import { articleOptions } from "./plugins";
-export { remarkPlugins, rehypePlugins } from "./plugins";
-import type { Inspection } from "./inspect";
+import { articleOptions } from "../../src/lib/markdown/plugins";
+export { remarkPlugins, rehypePlugins } from "../../src/lib/markdown/plugins";
+import type { Inspection } from "../../src/lib/markdown/inspect";
 
 // Only compile trusted fixtures. No content from the public site or a vault.
 export async function renderFixture(

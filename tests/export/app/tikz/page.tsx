@@ -1,5 +1,5 @@
 import { compileMDX } from "next-mdx-remote/rsc";
-import { buildOptions } from "../../../content/plugins";
+import { buildOptions } from "../../../../src/lib/markdown/plugins";
 import { article } from "../../tikz-fixture.mjs";
 import "./tikz.css";
 

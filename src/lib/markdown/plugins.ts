@@ -11,6 +11,7 @@ import type { Root } from "mdast";
 import { inspectProse, type Inspection } from "./inspect";
 const codeOptions: RehypeExpressiveCodeOptions = {
   plugins: [pluginLineNumbers()],
+  themeCssSelector: (theme) => `[data-theme="${theme.type}"]`,
   defaultProps: { showLineNumbers: false },
   frames: { showCopyToClipboardButton: false },
 };
