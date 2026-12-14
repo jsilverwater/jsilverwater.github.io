@@ -1,5 +1,10 @@
 # 변경 기록
 
+## 2026-12-15 · KaTeX와 TikZJax 병행 검증
+
+- 일반 수식과 그림의 처리 코드를 분리했다. 실험용 빌드에서 node-tikzjax 1.0.5로 삼각형과 가환도표를 정적 SVG로 생성했다.
+- Markdown 및 MDX의 코드 블록 분기, 중복 제거, 두 화면에서 JavaScript 없이 그림이 표시되는지 확인했다. [작성 예제](CONTENT.md)와 [학습 기록](development/SUMMARY.md#일반-수식과-tikz-그림-분리)을 추가했다.
+
 ## 2026-12-15 · MDX 선택과 수식 검증
 
 - next-mdx-remote/rsc를 채택하고 사용자 요청에 따라 YAML 날짜 전용 테스트를 중단했다. 기존 파서와 필수 항목은 유지했다.

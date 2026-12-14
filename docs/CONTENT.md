@@ -28,4 +28,28 @@ thumbnail: /images/group-theory.png
 - 위 예제는 `#math`와 `#math/group` 검색에 모두 나타난다. `math` 카테고리를 자동 생성하지 않는다.
 - Wikilink를 변환하지 않으며 Obsidian 주석을 별도로 지우지 않는다. 미지원 문법은 출력이 달라질 수 있다. 오류 정책은 [배포 문서](DEPLOYMENT.md)를 따른다.
 
+## 일반 수식과 TikZ 예제
+
+2단계 실험에서 확인한 작성 방식이다. 일반 수식은 달러 기호로 감싸고 그림에는 별도 코드 블록을 사용한다. 그림 내부의 수식은 TikZ가 처리한다.
+
+식은 $a^2+b^2=c^2$이다.
+
+```tikz alt="직각삼각형"
+\begin{tikzpicture}
+\draw (0,0) -- (4,0) -- (4,3) -- cycle;
+\node at (2,-0.3) {$a$};
+\end{tikzpicture}
+```
+
+```tikz alt="A에서 D로 가는 가환도표"
+\begin{tikzcd}
+A \arrow[r] \arrow[d] & B \arrow[d] \\
+C \arrow[r] & D
+\end{tikzcd}
+```
+
+코드 블록에 `document` 환경을 따로 쓰지 않는다. 실험용 생성기가 이를 감싸고 `tikz-cd` 패키지를 불러온다. `alt`는 실험에서 사용한 선택적 이미지 설명이다. 생략하면 기본 설명이 붙는다.
+
+## 발행 전 확인
+
 수정·삭제 시 공개본과 관련 이미지를 검토하고 목록, 상세, 태그, 검색 인덱스가 함께 갱신되는지 정적 빌드에서 확인한다. 이후 사용자가 커밋하고 push하는 발행 흐름은 배포 설정 후 사용할 수 있다.

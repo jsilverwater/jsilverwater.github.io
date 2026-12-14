@@ -9,6 +9,7 @@
    - [콜아웃과 문법 경고](#콜아웃과-문법-경고)
    - [MDX와 Mermaid 정적 빌드 비교](#mdx와-mermaid-정적-빌드-비교)
    - [수식 엔진과 빌드 경고](#수식-엔진과-빌드-경고)
+   - [일반 수식과 TikZ 그림 분리](#일반-수식과-tikz-그림-분리)
 4. [개발 용어집](#개발-용어집)
 5. [학습 기록 양식](#학습-기록-양식)
 
@@ -172,6 +173,19 @@ Mermaid는 pre에 원문을 보존해 Shiki 처리와 분리한다. [브라우�
 | [LaTeXML](https://math.nist.gov/~BMiller/LaTeXML/) | 이미 작성한 LaTeX 논문 전체를 HTML이나 MathML로 변환 | 기존 MDX 글 작성 흐름에 별도 변환 단계가 들어간다. 패키지별 차이가 있다. |
 
 [Obsidian의 수식 처리](https://help.obsidian.md/advanced-syntax)와 가까운 대안은 MathJax다. [Node.js에서의 사용](https://docs.mathjax.org/en/latest/server/start.html)도 가능하다. Obsidian과 확장 설정이 다를 수 있으므로 엔진 이름만으로 호환을 보장할 수 없다.
+
+### 일반 수식과 TikZ 그림 분리
+
+같은 글에서 본문의 `$a^2+b^2=c^2$`는 KaTeX가, 삼각형의 변에 쓰는 `$a$`는 TikZ가 그린다. 파서가 먼저 코드 블록을 분리하기 때문에 블록 안의 달러 기호를 수식 플러그인에서 다시 처리하지 않는다.
+
+1. [준비 스크립트](../../tests/export/prepare.mjs)가 [합성 예제](../../tests/export/tikz-fixture.mjs)를 문서 트리로 읽는다. [replaceTikz](../../tests/content/tikz.ts)는 언어가 tikz인 블록을 찾아 코드 본문으로 SHA-256 해시를 계산한다. 파일 이름에 설명을 넣지 않으므로 그림이 같으면 서로 다른 설명을 붙여도 파일 하나를 공유한다.
+2. [writeTikzImages](../../tests/content/tikz-svg.mjs)는 Map에 모은 그림을 차례로 변환한다. [node-tikzjax](https://github.com/prinsss/node-tikzjax)는 내부 실행 상태를 공유하므로 동시에 여러 변환을 시작하지 않는다. 생성기는 문서 환경을 덧붙여 TeX를 실행하고 출력한 SVG에 이 예제가 사용한 글꼴을 포함한다.
+3. Next.js가 [실험 페이지](../../tests/export/app/tikz/page.tsx)를 생성할 때 같은 해시로 이미지 주소를 만든다. 브라우저는 정적 파일을 불러온다. 이 과정에는 사용자 브라우저의 TeX 실행이나 외부 글꼴 요청이 필요 없다.
+4. [단위 검사](../../tests/unit/tikz.test.ts)는 MD와 MDX의 분기, 중복 처리, 일반 코드 유지 여부를 확인한다. [브라우저 검사](../../tests/export/tikz.spec.ts)는 JavaScript를 켜고 끈 상태에서 그림과 글자, 수식, 코드가 함께 표시되는지 확인한다.
+
+**나중에 엔진을 바꾼다면** 일반 수식은 [math.ts](../../tests/content/math.ts)의 렌더러와 진단 처리, 글꼴 CSS 및 해당 테스트를 먼저 살핀다. TikZ는 SVG 생성기가 교체 지점이다. 같은 코드 펜스와 SVG 주소 규칙을 유지하면 작성한 글을 다시 편집할 필요가 줄어든다. 서로 다른 엔진의 지원 명령이나 수식 간 참조 방식까지 자동으로 일치하지는 않는다.
+
+**실습과 한계** 아래 실험은 루트에서 `npm.cmd run test:export`로 재현한다. tests/export/out/generated/에서 글꼴 포함 SVG 두 개를 확인할 수 있다. 삼각형은 43,969바이트, 가환도표는 44,796바이트였다. 파일 공유 범위는 한 번의 실험 빌드다. 실제 글의 대량 변환 비용, 한글을 포함한 도형 내부 라벨, 잘못된 TeX 처리 정책, 다른 TikZ 라이브러리는 아직 검증하지 않았다. 실험에서는 선 색상을 보존하기 위해 두 테마 모두 그림 배경을 흰색으로 두었다.
 
 ## 개발 용어집
 

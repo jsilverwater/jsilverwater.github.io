@@ -35,7 +35,9 @@ npx.cmd playwright install chromium --only-shell
 | npm.cmd run build | out/에 정적 사이트 생성 |
 | npm.cmd run preview | 빌드된 파일을 http://127.0.0.1:4173 에서 확인 |
 | npm.cmd run test:e2e | 다시 빌드하고 임시 HTTP 서버에서 Chromium 검사 |
-| npm.cmd run test:export | MDX와 Mermaid 실험 앱을 tests/export/out/에 빌드하고 4174 포트에서 검사 |
+| npm.cmd run test:export | TikZ SVG를 생성하고 MDX·Mermaid·수식 실험 앱을 tests/export/out/에 빌드해 4174 포트에서 검사 |
+
+실험 화면을 다시 보려면 test:export가 끝난 뒤 프로젝트 루트에서 `python -m http.server 4174 --bind 127.0.0.1 --directory tests/export/out`을 실행하고 [TikZ 예제](http://127.0.0.1:4174/tikz/)를 연다. [수식과 그림의 분리](docs/development/SUMMARY.md#일반-수식과-tikz-그림-분리)에 처리 과정을 기록했다.
 
 미리보기와 브라우저 테스트에는 python 명령으로 실행 가능한 Python 3가 필요하다. preview와 test:e2e는 4173 포트를 공유하므로 미리보기를 종료한 뒤 테스트한다. [초기 설정 학습 기록](docs/development/SUMMARY.md#1단계-초기-설정)과 [정적 빌드 실험](docs/development/SUMMARY.md#mdx와-mermaid-정적-빌드-비교)에서 각 파일의 역할을 확인할 수 있다.
 

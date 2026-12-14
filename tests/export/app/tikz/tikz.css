@@ -1,0 +1,13 @@
+html:has(.tikz-test) {
+  color-scheme: light dark;
+}
+
+.tikz-test img {
+  display: block;
+  box-sizing: border-box;
+  background: white;
+  padding: 1rem;
+  width: 22rem;
+  max-width: 100%;
+  height: auto;
+}

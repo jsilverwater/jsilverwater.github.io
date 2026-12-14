@@ -55,7 +55,13 @@ Windows Chromium에서 16건을 통과했고 두 번의 추가 반복 검사도 
 
 [수식 테스트](../tests/unit/math.test.ts)는 Markdown과 MDX에서 각각 정상 6종과 미지원 4종을 검사한다. 미지원 사례는 정확한 본문 행에 경고가 남고 다음 문단이 출력돼야 통과한다. 문법 지원과 브라우저 조판 품질을 구분한다.
 
-[진단 페이지](../tests/export/app/diagnostics/page.tsx)는 실험용 빌드에서 의도적으로 Wikilink 3행, 미지원 수식 5행, MDX 표현식 9행 경고를 발생시킨다. 두 화면에서 후속 본문이 보이는지 검사한다. 비교 16건과 진단 2건으로 구성한다.
+[진단 페이지](../tests/export/app/diagnostics/page.tsx)는 실험용 빌드에서 의도적으로 Wikilink 3행, 미지원 수식 5행, MDX 표현식 9행 경고를 발생시킨다. 두 화면에서 후속 본문이 보이는지 검사한다.
+
+## TikZ 정적 이미지
+
+합성 글 안에 일반 수식, 삼각형, 가환도표, Bash를 함께 넣는다. [단위 테스트](../tests/unit/tikz.test.ts)에서 각 경로와 중복 그림을 확인한다. [브라우저 검사](../tests/export/tikz.spec.ts)는 1440px 라이트와 390px 다크에서 JavaScript를 켜고 끈다. SVG의 라벨과 경로, 내장 글꼴, 이미지 설명, 화면 폭, 외부 요청 여부를 확인한다. JavaScript를 켠 두 화면의 캡처도 육안으로 확인했다.
+
+2026-12-15 Windows 로컬 결과는 Vitest 53건, 기본 Playwright 14건, 정적 빌드 Playwright 22건(비교 16건, 진단 2건, TikZ 4건) 통과다. Linux CI와 실제 Vercel 환경은 미검증이다.
 
 ## 실행과 기록
 

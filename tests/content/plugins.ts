@@ -2,9 +2,9 @@ import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
 import expressiveCode, {
   type RehypeExpressiveCodeOptions,
 } from "rehype-expressive-code";
-import katex from "rehype-katex";
 import gfm from "remark-gfm";
-import math from "remark-math";
+import { mathRenderer, mathSyntax, mathWarnings } from "./math";
+import { tikzBlocks } from "./tikz";
 import { extensions } from "./extensions";
 import type { PluggableList, Plugin } from "unified";
 import type { Root } from "mdast";
@@ -15,9 +15,14 @@ const codeOptions: RehypeExpressiveCodeOptions = {
   frames: { showCopyToClipboardButton: false },
 };
 
-export const remarkPlugins: PluggableList = [gfm, math, extensions];
+export const remarkPlugins: PluggableList = [
+  gfm,
+  mathSyntax,
+  tikzBlocks,
+  extensions,
+];
 export const rehypePlugins: PluggableList = [
-  katex,
+  mathRenderer,
   [expressiveCode, codeOptions],
 ];
 
@@ -41,22 +46,12 @@ export function articleOptions(
   const inspect: Plugin<[], Root> = () => (tree) => {
     result.warnings = inspectProse(tree, source).warnings;
   };
-  const finish: Plugin = () => (_, file) => {
-    for (const message of file.messages) {
-      if (message.source === "rehype-katex") {
-        // Block math uses a generated code node. Its enclosing pre keeps the source line.
-        const parent = message.ancestors?.findLast(
-          (node) => node.position && node.type !== "root",
-        );
-        const line = message.line ?? parent?.position?.start.line;
-        result.warnings.push({ line, kind: "katex" });
-      }
-    }
+  const finish: Plugin = () => () => {
     result.warnings.sort((a, b) => (a.line ?? Infinity) - (b.line ?? Infinity));
     report(result);
   };
   return {
     remarkPlugins: [inspect, ...remarkPlugins],
-    rehypePlugins: [...rehypePlugins, finish],
+    rehypePlugins: [...rehypePlugins, mathWarnings(result), finish],
   };
 }
