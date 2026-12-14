@@ -7,7 +7,7 @@ test("recent cards, full list and responsive layout", async ({
   await page.goto("/");
   const cards = page.getByRole("article");
   await expect(cards).toHaveCount(3);
-  await expect(page.getByRole("heading", { name: "Projects" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Projects" })).toHaveCount(0);
   await expect(cards.locator("h2")).toHaveText(
     posts.slice(0, 3).map((p) => p.title),
   );

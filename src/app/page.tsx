@@ -22,15 +22,6 @@ export default function Home() {
         </div>
         <PostGrid items={posts.slice(0, 3)} />
       </section>
-      <section className="collection projects">
-        <h2>Projects</h2>
-        <h3>Math &amp; CS</h3>
-        <p>
-          A personal academic blog built with Next.js and TypeScript. I use it
-          to study web development and share mathematical ideas in Korean and
-          English.
-        </p>
-      </section>
     </main>
   );
 }

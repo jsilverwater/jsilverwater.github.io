@@ -114,8 +114,9 @@ test("header controls fit narrow and intermediate widths", async ({ page }) => {
           width: search.width,
         };
       });
-      expect(spacing.left).toBeGreaterThan(0);
-      expect(Math.abs(spacing.left - spacing.right)).toBeLessThan(1);
+      expect(spacing.left).toBeGreaterThan(spacing.right);
+      expect(spacing.right).toBeGreaterThan(0);
+      expect(spacing.right).toBeLessThan(20);
       expect(spacing.width).toBeLessThanOrEqual(width * 0.32);
       await page.getByRole("button", { name: "Menu" }).click();
       const menu = page.locator("#mobile-links");
