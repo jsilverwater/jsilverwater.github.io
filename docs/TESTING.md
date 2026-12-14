@@ -25,7 +25,21 @@ git config --global user.email "author@example.com"
 
 ```
 
-MD와 MDX에서 bash 언어 표기, 따옴표와 옵션의 강조, 공백과 줄바꿈을 비교한다. 이 예제만으로 별도의 터미널 종류 표기나 플러그인 전용 문법 호환 여부를 판정할 수 없다.
+[플러그인 안내](https://community.obsidian.md/plugins/shiki-highlighter)를 바탕으로 [7개 입력](../tests/content/code.ts)을 검사했다. 아래 결과는 Windows Chromium의 1440px 라이트와 390px 다크에서 MD와 MDX 모두 동일했다.
+
+| bash 뒤에 붙인 옵션 | 확인한 결과 |
+| --- | --- |
+| 없음 | 두 명령과 따옴표 유지, 구문별 색상 표시, 끝 빈 줄 제거 |
+| `showLineNumbers` | 1, 2 표시 |
+| `title="Title here"` | 공백과 대소문자를 유지한 제목 표시 |
+| `{2}` | 2행만 강조 |
+| `{5-10}` | 5~10행만 강조 |
+| `{1, 5-10}` | 1행과 5~10행만 강조 |
+| `showLineNumbers title="Title here" {1, 5-10}` | 1~11행 번호와 제목 표시. 2~4행과 11행은 일반 배경 유지 |
+
+Bash 언어 속성과 터미널 프레임을 확인했다. 별도 터미널 이름 표시는 미검증이다. [학습 기록](development/CONTENT-TRIAL.md)에서 실제 사이트와 분리한 실험 범위를 확인할 수 있다.
+
+2026-12-14 로컬 회귀 검사에서 Vitest 16건과 Playwright 10건이 통과했다. 날짜 자동 보정 현상 재현 1건이 포함돼 있다. Linux CI는 미실행이다.
 
 ## 실행과 기록
 

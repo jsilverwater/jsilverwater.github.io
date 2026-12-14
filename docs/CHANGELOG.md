@@ -1,5 +1,10 @@
 # 변경 기록
 
+## 2026-12-14 · 2단계 콘텐츠 실험
+
+- Markdown과 MDX에서 Shiki Highlighter의 Bash 예제, 줄 번호, 제목, 단일·범위·혼합 강조와 조합을 검증했다.
+- 합성 메타데이터, 태그, 수식, 콜아웃, Mermaid 테스트를 추가했다. 날짜 자동 보정 문제는 해결 방안 결정을 보류했다.
+
 ## 2026-12-14 · 1단계 초기 설정
 
 - Next.js App Router 임시 홈과 정적 출력, TypeScript, Tailwind CSS 및 품질 도구를 설정했다.
