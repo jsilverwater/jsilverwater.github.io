@@ -9,7 +9,7 @@ test("links and shared layout survive direct requests", async ({
     if (r.status() >= 400) errors.push(r.url());
   });
   await page.goto("/");
-  await expect(page.getByRole("searchbox")).toBeDisabled();
+  await expect(page.getByRole("searchbox")).toBeEnabled();
   await expect(page.getByRole("contentinfo")).toBeVisible();
   await page.screenshot({
     path: "test-results/" + info.project.name + ".png",
@@ -137,7 +137,7 @@ test("header controls fit narrow and intermediate widths", async ({ page }) => {
     expect(
       await page.evaluate(() => {
         const boxes = Array.from(
-          document.querySelectorAll("header a,header label, header button"),
+          document.querySelectorAll("header a,header .search, header button"),
           (el) => el.getBoundingClientRect(),
         );
         const brand = document.querySelector(".brand")!.getBoundingClientRect();

@@ -14,6 +14,7 @@
     "format:check": "prettier --check src tests scripts *.config.ts *.mjs package.json tsconfig.json",
     "test": "vitest run",
     "test:e2e": "npm run build && playwright test",
+    "review:search": "node scripts/review-search.mjs && playwright test --config tests/search/playwright.config.ts",
     "test:export": "node tests/export/prepare.mjs && next build tests/export && playwright test --config tests/export/playwright.config.ts"
   },
   "dependencies": {

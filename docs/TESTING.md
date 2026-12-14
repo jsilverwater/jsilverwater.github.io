@@ -104,3 +104,15 @@ Windows에서 병렬 탐색 중 시간 초과와 연결 중단이 발생했다. 
 단위 64건과 정적 빌드 후 Chromium 36건이 통과했다. [실제 글 화면](../tests/e2e/articles.spec.ts)에서 수식, SVG, 코드 제목·줄 번호·강조, 테마 전환과 MDX 접기 동작을 확인했다. [빌드 선택지](../tests/unit/options.test.ts)는 같은 날짜의 정렬, 한글 slug와 누락 이미지를 양쪽 모드에서 비교한다. D12에 따라 날짜 전용 검사와 미래 공개 시점 검사는 추가하지 않았다.
 
 [태그 검사](../tests/unit/tags.test.ts)는 부모 태그를 명시하지 않은 경우와 수정 후 개수를 검사한다. [Categories 검사](../tests/e2e/categories.spec.ts)는 두 가지 미선택 화면, 하위 글 포함, 잘못된 태그, 키보드와 브라우저 이력 중 새로고침과 뒤로 가기를 확인한다. 이 시점에 단위 67건과 브라우저 38건이 통과했다.
+
+## 검색 비교
+
+2026-12-15 Windows 로컬에서 단위 70건과 Chromium 42건, 추가 엔진 비교 1건을 통과했다. [검색 검사](../tests/e2e/search.spec.ts)는 두 화면에서 키보드, 태그, 한·영 입력, 연속 입력과 특수문자를 확인한다. [엔진 비교](../tests/search/engines.spec.ts)는 21개 입력을 두 번 실행하고 결과와 화면 10개를 기록한다. 모든 검색어의 순위를 자동 채점하지 않는다. 글을 바꿀 때는 합성 예제에 고정된 기대값도 검토한다.
+
+```powershell
+npm.cmd install --prefix node_modules/.search-review --ignore-scripts --no-audit --no-fund --no-save --package-lock=false pagefind@1.6.0
+npm.cmd run build
+npm.cmd run review:search
+```
+
+playwright-report/search/index.html은 로컬에서 직접 열 수 있다. 화면 파일은 같은 폴더에 둔다. out/pagefind는 비교 전용이며 일반 빌드로 out을 다시 만들면 비교 명령을 다시 실행한다. 임시 설치는 npm ci 이후 다시 필요할 수 있다.

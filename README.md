@@ -2,7 +2,7 @@
 
 공개할 학술 기록과 일상 글을 직접 선별해 정적 사이트로 발행하고, 만드는 과정을 개발 학습 자료로 남긴다. 임시 이름은 Math & CS이며 기하학 로고를 사용한다.
 
-[5단계 디자인 검수](docs/DESIGN.md#5단계-디자인-비교)에서 승인한 C안을 적용했다. [content/posts](content/posts)의 합성 MD·MDX 네 편으로 홈, Posts, 상세 화면을 생성한다. About 본문은 비어 있다. 검색창은 7단계까지 비활성 상태다. [콘텐츠 시스템](docs/development/SUMMARY.md#6단계-콘텐츠-시스템)에 수식, 그림, 코드와 콜아웃을 연결했다. [통합 명세서 v1.0](BLOG_SPEC_v1.0.md)이 요구사항의 기준이며 이후 승인 내역은 [결정 기록](docs/DECISIONS.md)에 남긴다. 원격 저장소와 배포 환경은 아직 연결하지 않았다.
+[5단계 디자인 검수](docs/DESIGN.md#5단계-디자인-비교)에서 승인한 C안을 적용했다. [content/posts](content/posts)의 합성 MD·MDX 네 편으로 홈, Posts, 상세 화면을 생성한다. About 본문은 비어 있다. 모든 페이지에서 본문을 검색하고 `#math`처럼 태그를 입력해 Categories로 이동할 수 있다. [검색 비교 옵션](docs/DECISIONS.md#검색-비교-옵션)과 [재현 방법](docs/TESTING.md#검색-비교)을 참고한다. [콘텐츠 시스템](docs/development/SUMMARY.md#6단계-콘텐츠-시스템)에 수식, 그림, 코드와 콜아웃을 연결했다. [통합 명세서 v1.0](BLOG_SPEC_v1.0.md)이 요구사항의 기준이며 이후 승인 내역은 [결정 기록](docs/DECISIONS.md)에 남긴다. 원격 저장소와 배포 환경은 아직 연결하지 않았다.
 
 ## 로컬에서 시작하기
 
