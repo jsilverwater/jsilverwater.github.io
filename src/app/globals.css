@@ -150,16 +150,21 @@ nav a:hover {
 }
 @media (max-width: 760px) {
   .masthead {
-    gap: 4px;
+    anchor-name: --masthead;
+    grid-template-columns: 44px auto minmax(0, 1fr) 44px;
+    grid-template-areas: "nav brand search toggle";
+    gap: clamp(8px, 3vw, 20px);
     padding-block: 10px;
     width: calc(100% - 16px);
   }
-  .brand span,
+  .brand svg,
   .desktop-links {
     display: none;
   }
   .brand {
-    padding: 6px;
+    min-height: 44px;
+    font-size: clamp(1.1rem, 5vw, 1.35rem);
+    white-space: nowrap;
   }
   .menu-button {
     display: grid;
@@ -171,12 +176,13 @@ nav a:hover {
   #mobile-links:popover-open {
     display: grid;
     position: absolute;
-    inset: 60px auto auto 8px;
+    inset: 64px auto auto 8px;
+    top: anchor(--masthead bottom);
     margin: 0;
     background: var(--paper);
     color: var(--ink);
     border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    border-radius: 0 0 0.75rem 0.75rem;
     padding: 0.25rem;
     box-shadow: 0 12px 32px #0002;
   }
@@ -188,6 +194,7 @@ nav a:hover {
     background: var(--line);
   }
   .search {
+    width: min(100%, 44vw, 14rem);
     min-width: 0;
     padding-inline: 6px;
     gap: 4px;

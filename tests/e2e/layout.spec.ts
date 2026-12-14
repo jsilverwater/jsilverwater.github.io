@@ -84,23 +84,44 @@ test("blocked storage still allows a theme change", async ({ page }) => {
 
 test("header controls fit narrow and intermediate widths", async ({ page }) => {
   await page.goto("/");
-  for (const width of [320, 390, 760, 768, 1024]) {
+  for (const width of [320, 390, 430, 760, 761, 768, 1024]) {
     await page.setViewportSize({ width, height: 844 });
     await expect(page.getByRole("searchbox")).toBeInViewport();
+    const mobile = width <= 760;
+    await expect(page.locator(".brand span")).toBeVisible();
+    await expect(page.locator(".brand svg")).toBeVisible({ visible: !mobile });
+    if (mobile) {
+      await page.getByRole("button", { name: "Menu" }).click();
+      const menu = page.locator("#mobile-links");
+      await expect(menu).toBeVisible();
+      const line = await page
+        .locator("header")
+        .evaluate(
+          (header) =>
+            header.getBoundingClientRect().bottom -
+            parseFloat(getComputedStyle(header).borderBottomWidth),
+        );
+      expect((await menu.boundingBox())?.y).toBe(line);
+      await page.keyboard.press("Escape");
+      await expect(menu).toBeHidden();
+    }
     expect(
       await page.evaluate(() => {
         const boxes = Array.from(
           document.querySelectorAll("header a,header label, header button"),
           (el) => el.getBoundingClientRect(),
         );
-        const logo = document.querySelector(".brand")!.getBoundingClientRect();
+        const brand = document.querySelector(".brand")!.getBoundingClientRect();
         return (
-          Math.abs(logo.x + logo.width / 2 - innerWidth / 2) < 1 &&
+          (innerWidth <= 760
+            ? brand.right < innerWidth / 2
+            : Math.abs(brand.x + brand.width / 2 - innerWidth / 2) < 1) &&
           boxes
             .filter((box) => box.width > 0)
             .every(
               (box) =>
-                Math.abs(box.y + box.height / 2 - logo.y - logo.height / 2) < 1,
+                Math.abs(box.y + box.height / 2 - brand.y - brand.height / 2) <
+                1,
             ) &&
           document.documentElement.scrollWidth <= innerWidth &&
           boxes.every((a, i) =>
