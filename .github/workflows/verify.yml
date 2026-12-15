@@ -42,14 +42,16 @@ jobs:
       - name: Rehearse a failing assertion
         if: inputs.rehearsal == 'failed-test'
         run: node -e "require('node:assert/strict').fail('T9 failed-test')"
-      - name: Check synthetic posts in Chromium
+      - name: Build synthetic posts
         env:
           BLOG_TEST_FIXTURES: "1"
-        run: npm run test:e2e -- --workers=2
-      - run: npm run test:export
+        run: npm run build
+      - name: Check synthetic posts in Chromium
+        run: npx playwright test --workers=2 --reporter=list,github
+      - run: npm run test:export -- --reporter=list,github
       - run: npm run test:rebuild
       - name: Build and check the publication folder
-        run: npm run verify:site
+        run: npm run verify:site -- --reporter=list,github
       - name: Rehearse a missing search index in an empty workspace
         if: inputs.rehearsal == 'missing-index'
         working-directory: ${{ runner.temp }}
