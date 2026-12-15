@@ -45,7 +45,7 @@ export default async function Page({
   const components = {
     Counter,
     pre(props: ComponentProps<"pre">) {
-      if (props.className !== "mermaid") return <pre {...props} />;
+      if (props.className !== "diagram-source") return <pre {...props} />;
       if (props.children !== diagram) throw Error("Unexpected Mermaid source");
       if (variant.endsWith("-live")) return <LiveDiagram source={diagram} />;
       return (
