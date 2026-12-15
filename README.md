@@ -2,11 +2,11 @@
 
 공개할 학술 기록과 일상 글을 직접 선별해 정적 사이트로 발행하고, 만드는 과정을 개발 학습 자료로 남긴다. 임시 이름은 Math & CS이며 기하학 로고를 사용한다.
 
-[5단계 디자인 검수](docs/DESIGN.md#5단계-디자인-비교)에서 승인한 C안을 적용했다. [content/posts](content/posts)의 합성 MD·MDX 네 편으로 홈, Posts, 상세 화면을 생성한다. About 본문은 비어 있다. 모든 페이지에서 본문을 검색하고 `#math`처럼 태그를 입력해 Categories로 이동할 수 있다. [검색 비교 옵션](docs/DECISIONS.md#검색-비교-옵션)과 [재현 방법](docs/TESTING.md#검색-비교)을 참고한다. [콘텐츠 시스템](docs/development/SUMMARY.md#6단계-콘텐츠-시스템)에 수식, 그림, 코드와 콜아웃을 연결했다. [통합 명세서 v1.0](BLOG_SPEC_v1.0.md)이 요구사항의 기준이며 이후 승인 내역은 [결정 기록](docs/DECISIONS.md)에 남긴다. 원격 저장소와 배포 환경은 아직 연결하지 않았다.
+[5단계 디자인 검수](docs/DESIGN.md#5단계-디자인-비교)에서 승인한 C안을 적용했다. [content/posts](content/posts)의 합성 MD·MDX 네 편으로 홈, Posts, 상세 화면을 생성한다. About 본문은 비어 있다. 모든 페이지에서 본문을 검색하고 `#math`처럼 태그를 입력해 Categories로 이동할 수 있다. 문자열 검색 결과는 최신순으로 표시한다. [검색 정책](docs/DECISIONS.md#검색-정책)과 [재현 방법](docs/TESTING.md#검색-검수)을 참고한다. [콘텐츠 시스템](docs/development/SUMMARY.md#6단계-콘텐츠-시스템)에 수식, 그림, 코드와 콜아웃을 연결했다. [통합 명세서 v1.0](BLOG_SPEC_v1.0.md)이 요구사항의 기준이며 이후 승인 내역은 [결정 기록](docs/DECISIONS.md)에 남긴다. 원격 저장소와 배포 환경은 아직 연결하지 않았다.
 
 ## 로컬에서 시작하기
 
-현재 작업 폴더에서는 브라우저로 `playwright-report/search/gallery.html`을 열면 페이지와 화면 너비, 테마를 선택할 수 있다. `playwright-report/search/index.html`은 검색 방식과 정렬을 비교한다. 이 파일들은 Git에 포함되지 않는다. [비교 재현 방법](docs/TESTING.md#검색-비교)에 따라 다시 생성한다.
+현재 작업 폴더에서는 브라우저로 `playwright-report/search/gallery.html`을 열면 페이지와 화면 너비, 테마를 선택할 수 있다. `playwright-report/search/index.html`은 검색어별 결과 순서를 보여 준다. 이 파일들은 Git에 포함되지 않는다. [검수 방법](docs/TESTING.md#검색-검수)에 따라 다시 생성한다.
 
 프로젝트 루트의 Windows PowerShell에서 아래 명령으로 도구와 현재 브랜치를 확인한다.
 

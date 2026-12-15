@@ -59,3 +59,43 @@ test("rapid typing, literal special characters and missing results", async ({
   await expect(page.locator(".post-result strong mark")).toHaveText("Counting");
   await expect(page.locator(".snippet")).toHaveText(/^At a gathering/);
 });
+
+test("newest substring match wins even with legacy comparison parameters", async ({
+  page,
+}) => {
+  const posts = [
+    {
+      title: "Midpoint",
+      date: "2025-01-01",
+      slug: "older",
+      body: "Introduction",
+      tags: [],
+    },
+    {
+      title: "Notes",
+      date: "2025-03-01",
+      slug: "newer",
+      body: "midpoint",
+      tags: [],
+    },
+    {
+      title: "Examples",
+      date: "2025-03-01",
+      slug: "another",
+      body: "Examples",
+      tags: ["Midpoint"],
+    },
+  ];
+  await page.route("**/search-index.json", (route) =>
+    route.fulfill({ json: posts }),
+  );
+  for (const path of ["/", "/?engine=pagefind&rank=relevance"]) {
+    await page.goto(path);
+    await page.getByRole("searchbox").fill("point");
+    await expect(page.locator(".post-result strong")).toHaveText([
+      "Examples",
+      "Notes",
+      "Midpoint",
+    ]);
+  }
+});

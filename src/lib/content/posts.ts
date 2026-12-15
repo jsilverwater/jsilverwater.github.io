@@ -2,7 +2,7 @@ import matter from "gray-matter";
 import { z } from "zod";
 import { yamlTags } from "../markdown/inspect";
 import { sources } from "./sources";
-import { slugPattern, compareSlugs } from "./options";
+import { slugPattern, compareNewest } from "./options";
 import { checkImage } from "./images";
 
 const required = z.string().trim().min(1);
@@ -27,9 +27,7 @@ export type Article = Post & {
 };
 
 export function newestFirst<T extends Post>(items: T[]) {
-  return [...items].sort(
-    (a, b) => b.date.localeCompare(a.date) || compareSlugs(a.slug, b.slug),
-  );
+  return [...items].sort(compareNewest);
 }
 export function readPosts(files: Record<string, string>): Article[] {
   const seen = new Map<string, string>();

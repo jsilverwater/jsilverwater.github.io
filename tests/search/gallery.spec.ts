@@ -65,7 +65,7 @@ test("capture real pages across layouts and themes", async ({ page }) => {
 <select aria-label="페이지" id="scene">${views.map(([name], i) => '<option value="' + i + '">' + name + "</option>").join("")}</select>
 <select aria-label="너비" id="size">${widths.map((width) => '<option value="' + width + '">' + width + "px</option>").join("")}</select>
 <select aria-label="테마" id="theme"><option value="light">라이트</option><option value="dark">다크</option></select>
-<a href="index.html">검색 방식과 정렬 비교 →</a></header><img alt="선택한 화면의 브라우저 캡처">
+<a href="index.html">검색 결과표 →</a></header><img alt="선택한 화면의 브라우저 캡처">
 <script>
 const selects=[...document.querySelectorAll("select")];
 function draw(){const [i,width,theme]=selects.map(s=>s.value);document.querySelector("img").src="page-"+i+"-"+theme+"-"+width+".png";window.scrollTo(0,0)}

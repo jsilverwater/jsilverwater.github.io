@@ -105,17 +105,16 @@ Windows에서 병렬 탐색 중 시간 초과와 연결 중단이 발생했다. 
 
 [태그 검사](../tests/unit/tags.test.ts)는 부모 태그를 명시하지 않은 경우와 수정 후 개수를 검사한다. [Categories 검사](../tests/e2e/categories.spec.ts)는 태그만 있는 첫 화면, 하위 글 포함, 잘못된 태그, 키보드와 브라우저 이력 중 새로고침과 뒤로 가기를 확인한다. 이 시점에 단위 67건과 브라우저 38건이 통과했다.
 
-## 검색 비교
+## 검색 검수
 
-2026-12-15 Windows 로컬에서 단위 70건과 Chromium 42건, 추가 엔진 비교 1건을 통과했다. [검색 검사](../tests/e2e/search.spec.ts)는 두 화면에서 키보드, 태그, 한·영 입력, 연속 입력과 특수문자를 확인한다. [엔진 비교](../tests/search/engines.spec.ts)는 21개 입력을 두 번 실행하고 결과와 화면 4개를 기록한다. 모든 검색어의 순위를 자동 채점하지 않는다. 글을 바꿀 때는 합성 예제에 고정된 기대값도 검토한다.
+D25 반영 후 Windows에서 단위 71건, Chromium 앱 검사 48건, 검색 결과표와 갤러리 검사 2건을 통과했다. 정적 빌드, TypeScript, ESLint, Prettier 검사도 통과했다.
+
+[브라우저 검사](../tests/e2e/search.spec.ts)는 최신 본문 일치가 과거 제목 일치보다 앞서는지, 같은 날짜에는 slug 순인지 확인한다. 예전 비교용 URL에서도 같은 순서를 확인한다. [검색 결과 검사](../tests/search/engines.spec.ts)는 21개 입력의 결과를 playwright-report/search/index.html에 기록한다. 한글과 영어의 단어 중간 일치, 태그 이동, 결과표의 입력 목록도 확인한다.
 
 ```powershell
-npm.cmd install --prefix node_modules/.search-review --ignore-scripts --no-audit --no-fund --no-save --package-lock=false pagefind@1.6.0
 npm.cmd run build
 npm.cmd run review:search
 ```
-
-playwright-report/search/index.html은 로컬에서 직접 열 수 있다. 화면 파일은 같은 폴더에 둔다. out/pagefind는 비교 전용이며 일반 빌드로 out을 다시 만들면 비교 명령을 다시 실행한다. 임시 설치는 npm ci 이후 다시 필요할 수 있다.
 
 ## 문자열 검색 속도
 
@@ -127,7 +126,7 @@ playwright-report/search/index.html은 로컬에서 직접 열 수 있다. 화�
 | 500 | 2.46 MB | 222 ms | 143 ms | 162 ms | 255 ms |
 | 1,000 | 4.92 MB | 269 ms | 154 ms | 200 ms | 352 ms |
 
-2026-12-15 Windows에서 각 크기의 첫 검색은 한 번, 재검색은 조건별 5회 중앙값이다. 첫 요청에 Playwright가 로컬에서 JSON을 전달하므로 실제 배포망의 다운로드 속도는 추정할 수 없다. 각 크기에서 색인은 한 번만 요청됐다. Pagefind와의 속도 비교나 실기기 측정은 수행하지 않았다. 원시 측정값은 playwright-report/search/speed.json에 남긴다.
+D25 적용 전 2026-12-15 Windows에서 각 크기의 첫 검색은 한 번, 재검색은 조건별 5회 중앙값이다. 첫 요청에 Playwright가 로컬에서 JSON을 전달하므로 실제 배포망의 다운로드 속도는 추정할 수 없다. 각 크기에서 색인은 한 번만 요청됐다. Pagefind와의 속도 비교나 실기기 측정은 수행하지 않았다. 원시 측정값은 playwright-report/search/speed.json에 남긴다.
 
 ## 통합 검증
 
@@ -138,4 +137,4 @@ D23·D24 반영 후 단위 71건, 앱 브라우저 46건, 엔진 비교와 갤�
 - `npm.cmd run test:rebuild`는 playwright-report/rebuild-로 시작하는 새 실험 폴더에서 앱 소스와 합성 글로 Next.js를 반복 빌드한다. 로그와 산출물은 그 폴더에 남는다. 일반 준비 스크립트와 그림 생성은 실제 앱 검사에서 실행한다.
 - [재빌드 검사](../scripts/check-rebuild.mjs)는 글 추가·수정·제거 후 옛 태그와 이전 주소가 남지 않는지, Wikilink 경고가 있는지 확인한다. 한글 주소로 생성된 상세 HTML에 글이 있고 누락된 썸네일과 본문 이미지가 각각 경고를 남기는지 확인한다. 이 결과물은 실험 폴더의 unicode-preview에도 보관한다. 잘못된 MDX는 해당 파일을 명시하고 빌드가 실패해야 통과한다. 글이 없으면 빈 목록과 인덱스를 만들고 내부 임시 경로도 산출물에서 제외해야 한다.
 - `npm.cmd run test:e2e -- --workers=2`는 앱을 빌드하고 로컬 Chromium에서 검사한다. [추가 시나리오](../tests/e2e/integration.spec.ts)는 320px와 768px에서 8개 경로의 가로 넘침과 검색창, 조합 이벤트와 색인 요청 재시도를 검사한다. 실제 모바일 키보드와 운영체제의 입력기는 별도 확인이 필요하다.
-- 위 검색 비교 명령은 [갤러리 검사](../tests/search/gallery.spec.ts)도 실행한다. playwright-report/search/gallery.html에서 홈, 글 목록, 태그 목록, 분류 결과, 수식과 그림, 코드와 흐름도, 검색 화면을 390px·768px·1440px 및 두 테마로 볼 수 있다. 브라우저 창보다 큰 캡처는 축소 표시한다.
+- 위 검색 검수 명령은 [갤러리 검사](../tests/search/gallery.spec.ts)도 실행한다. playwright-report/search/gallery.html에서 홈, 글 목록, 태그 목록, 분류 결과, 수식과 그림, 코드와 흐름도, 검색 화면을 390px·768px·1440px 및 두 테마로 볼 수 있다. 브라우저 창보다 큰 캡처는 축소 표시한다.

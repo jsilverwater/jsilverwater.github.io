@@ -1,4 +1,4 @@
-import { compareSlugs } from "../content/options";
+import { compareNewest } from "../content/options";
 import { matchesTag, tagIndex } from "../content/tags";
 
 export interface SearchResult {
@@ -10,17 +10,6 @@ export interface SearchResult {
   snippet: string;
 }
 export type SearchDocument = Omit<SearchResult, "snippet"> & { body: string };
-export type SearchOptions = {
-  engine: "literal" | "pagefind";
-  latest: boolean;
-};
-export function settings(params: URLSearchParams): SearchOptions {
-  return {
-    engine: params.get("engine") === "pagefind" ? "pagefind" : "literal",
-    latest: params.get("rank") === "latest",
-  };
-}
-
 export function words(query: string) {
   return [...new Set(query.trim().toLowerCase().split(/\s+/).filter(Boolean))];
 }
@@ -28,31 +17,22 @@ export function words(query: string) {
 export function resultsFor(
   posts: SearchDocument[],
   query: string,
-  options: SearchOptions,
-  ranked?: string[],
 ): SearchResult[] {
   const terms = words(query);
   if (!terms.length) return [];
-  const positions =
-    ranked && new Map(ranked.map((slug, i) => [slug, ranked.length - i]));
   const results = posts.flatMap(({ body, ...post }) => {
     const title = post.title.toLowerCase();
     const text = body.toLowerCase();
     const tags = post.tags.map((tag) => tag.toLowerCase());
-    let score = positions?.get(post.slug) ?? 0;
     let match = Infinity;
-    if (positions && !score) return [];
     for (const term of terms) {
       const index = text.indexOf(term);
-      const weight = title.includes(term)
-        ? 5
-        : tags.some((tag) => tag.includes(term))
-          ? 3
-          : index >= 0
-            ? 1
-            : 0;
-      if (!positions && !weight) return [];
-      if (!positions) score += weight;
+      if (
+        index < 0 &&
+        !title.includes(term) &&
+        !tags.some((tag) => tag.includes(term))
+      )
+        return [];
       if (index >= 0) match = Math.min(match, index);
     }
     const chars = Array.from(body);
@@ -63,15 +43,9 @@ export function resultsFor(
       (start ? "…" : "") +
       chars.slice(start, start + 130).join("") +
       (chars.length > start + 130 ? "…" : "");
-    return [{ score, result: { ...post, snippet } }];
+    return [{ ...post, snippet }];
   });
-  results.sort(
-    (a, b) =>
-      (options.latest ? 0 : b.score - a.score) ||
-      b.result.date.localeCompare(a.result.date) ||
-      compareSlugs(a.result.slug, b.result.slug),
-  );
-  return results.map((row) => row.result);
+  return results.sort(compareNewest);
 }
 
 export function suggestTags(posts: SearchDocument[], query: string) {

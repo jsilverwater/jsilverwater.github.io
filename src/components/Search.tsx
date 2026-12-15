@@ -33,7 +33,7 @@ export function Search() {
     if (!active) return;
     let live = true;
     const timer = setTimeout(() => {
-      lookup(query, new URLSearchParams(window.location.search)).then(
+      lookup(query).then(
         (result) => {
           if (live) setState({ query, result });
         },

@@ -3,13 +3,11 @@ import { indexDocument } from "../../src/lib/search/indexer";
 import {
   resultsFor,
   segments,
-  settings,
   suggestTags,
   type SearchDocument,
 } from "../../src/lib/search/query";
 import { getPosts } from "../../src/lib/content/posts";
 
-const options = settings(new URLSearchParams());
 const docs = getPosts().map(indexDocument);
 
 test("body text, title and YAML are searchable without metadata leakage", () => {
@@ -19,17 +17,17 @@ test("body text, title and YAML are searchable without metadata leakage", () => 
     ["GroupTheory", "square-symmetry"],
     ["COUNTING", "handshakes"],
   ]) {
-    const [hit] = resultsFor(docs, query, options);
+    const [hit] = resultsFor(docs, query);
     expect(hit.slug).toBe(slug);
     expect(hit).not.toHaveProperty("description");
     expect(hit).not.toHaveProperty("body");
   }
-  expect(resultsFor(docs, "A single invariant", options)).toEqual([]);
-  expect(resultsFor(docs, "", options)).toEqual([]);
+  expect(resultsFor(docs, "A single invariant")).toEqual([]);
+  expect(resultsFor(docs, "")).toEqual([]);
   expect(JSON.stringify(docs)).not.toContain("begin{tikzpicture}");
 });
 
-test("rank, excerpt and tag options are independent", () => {
+test("newer body matches precede older title matches and retain excerpts", () => {
   const base: SearchDocument = {
     slug: "a",
     date: "2025-01-01",
@@ -47,15 +45,12 @@ test("rank, excerpt and tag options are independent", () => {
       body: "More algebra",
     },
   ];
-  expect(resultsFor(items, "algebra", options)[0].snippet).toBe("Introduction");
-  expect(resultsFor(items, "algebra", options)[0].slug).toBe("a");
-  expect(
-    resultsFor(items, "algebra", { ...options, latest: true })[0].slug,
-  ).toBe("b");
-  expect(resultsFor(items, "algebra", options, ["b"])).toHaveLength(1);
+  const hits = resultsFor(items, "algebra");
+  expect(hits.map((hit) => hit.slug)).toEqual(["b", "a"]);
+  expect(hits[1].snippet).toBe("Introduction");
   expect(suggestTags(items, "#math")[0]).toEqual({ tag: "math", count: 2 });
 });
-test("rank uses the strongest field per word, then date and slug", () => {
+test("all words must match and equal dates use slug order across fields", () => {
   const base = {
     slug: "z",
     title: "linear",
@@ -74,17 +69,21 @@ test("rank uses the strongest field per word, then date and slug", () => {
     { ...base, slug: "b", title: "notes" },
     base,
     { ...base, slug: "a" },
+    { ...base, slug: "d", body: "missing" },
   ];
-  expect(
-    resultsFor(items, "linear matrix", options).map((p) => p.slug),
-  ).toEqual(["a", "z", "b", "c"]);
+  expect(resultsFor(items, "linear matrix").map((p) => p.slug)).toEqual([
+    "a",
+    "b",
+    "c",
+    "z",
+  ]);
 });
 test("long matches are centered in the excerpt and marks are literal", () => {
   const post = {
     ...docs[0],
     body: "가".repeat(400) + " [x]+ <img> " + "나".repeat(400),
   };
-  const [{ snippet }] = resultsFor([post], "[x]+", options);
+  const [{ snippet }] = resultsFor([post], "[x]+");
   expect(Array.from(snippet)).toHaveLength(132);
   const chunks = segments(snippet, "[x]+ <img>");
   expect(chunks.map((p) => p.value).join("")).toBe(snippet);
