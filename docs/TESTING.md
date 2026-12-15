@@ -141,6 +141,8 @@ D23·D24 반영 후 단위 71건, 앱 브라우저 46건, 엔진 비교와 갤�
 
 ## 10단계 발행 전 검사
 
+[첫 실행](https://github.com/jsilverwater/jsilverwater.github.io/actions/runs/49486332805)에서 데스크톱 홈 새로고침 검사에 정적 파일 URL 13개가 기록됐다. 당시 로그에 상태 코드가 없어 원인은 확인하지 못했다. [두 번째 실행](https://github.com/jsilverwater/jsilverwater.github.io/actions/runs/49486911694)은 Ubuntu에서 전체 정상 경로를 통과했다. 이후 홈 검사는 캐시를 재사용하는 304 응답을 허용하고 실패 응답은 상태 코드와 URL을 함께 기록한다.
+
 GitHub의 첫 Linux 실행에서 합성 글 검사가 실패해 후속 단계가 생략됐다. 빌드와 Chromium 검사를 별도 단계로 구분하고 Playwright의 목록 출력과 GitHub 오류 주석을 함께 사용한다. 오류 주석은 공개될 수 있으므로 합성 글과 공개용 입력만 사용한다.
 
 로컬 Windows에서 단위 71건, 합성 글 Chromium 48건, 별도 렌더링 앱 22건, 발행 폴더 2건과 재빌드 5가지 시나리오를 확인했다. 타입, 린트, 형식 검사도 통과했다. 강제 실패 명령과 빈 폴더에서의 색인 검사는 각각 예상한 이유로 종료 코드 1을 반환했다. GitHub Actions의 실패 알림과 Production 유지 여부는 별도 확인이 필요하다.

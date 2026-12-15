@@ -4,7 +4,9 @@ test("the static home page loads and survives a refresh", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("response", (response) => {
-    if (!response.ok()) errors.push(response.url());
+    // A revalidated static file can reuse the cached body on reload.
+    if (!response.ok() && response.status() !== 304)
+      errors.push(response.status() + " " + response.url());
   });
   await page.goto("/");
   const heading = page.getByRole("heading", {

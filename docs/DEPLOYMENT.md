@@ -4,6 +4,8 @@
 
 ## 배포 전 검증
 
+이 저장소에서 첫 브랜치 feature/deployment-checks가 기본 브랜치가 됐다. GitHub 자체 Pages가 README를 Jekyll로 발행한 이력이 있다. GitHub Pages의 발행 설정을 브랜치 방식에서 워크플로 방식으로 바꿨으며 이 저장소의 Verify blog에는 Pages 배포 단계가 없다. 기존 게시물의 공개 중단은 [Pages 설정](https://github.com/jsilverwater/jsilverwater.github.io/settings/pages)에서 별도 확인한다.
+
 1. 무료 플랜 조건과 로그, 실패 알림 수신 경로, HTTPS, 자동 배포 설정을 확인한다. 공개할 파일과 이력, 작성자 이메일, 비밀 정보 포함 여부를 검토한다.
 2. main push를 계기로 잠금 파일 기반 설치, 타입·lint·단위 테스트, 콘텐츠 검사, 정적 빌드, 검색 인덱싱, Linux 브라우저 검증을 수행하는 흐름을 마련한다.
 3. 중복 slug, 필수 속성 누락, 파서가 거부한 날짜·YAML, MDX 컴파일 실패 및 필수 검사 실패는 배포를 차단한다. 탐지 가능한 미지원 문법은 경고한다. 파서가 자동 보정하는 날짜는 차단을 보장하지 않는다. [D12](DECISIONS.md)에 따라 날짜 전용 테스트는 중단했다. 누락된 로컬 이미지는 경고 후 진행한다. 미래 날짜 글도 빌드에 포함된다.
