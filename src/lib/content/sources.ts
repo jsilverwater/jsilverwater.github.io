@@ -1,7 +1,11 @@
 import { readdirSync, readFileSync, lstatSync } from "node:fs";
 import { join } from "node:path";
 
-export function sources(root = "content/posts") {
+export function sources(
+  root = process.env.BLOG_TEST_FIXTURES === "1"
+    ? "tests/fixtures/posts"
+    : "content/posts",
+) {
   const files: Record<string, string> = {};
   function walk(dir: string) {
     if (lstatSync(dir).isSymbolicLink())

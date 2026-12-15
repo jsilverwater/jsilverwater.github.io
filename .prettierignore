@@ -2,3 +2,5 @@ tests/export/.next/
 tests/export/out/
 tests/export/public/generated/
 tests/export/next-env.d.ts
+# Preserve the exact Markdown and MDX inputs used by rendering tests.
+tests/fixtures/posts/

@@ -1,0 +1,41 @@
+---
+slug: "binary-search"
+date: "2026-12-08"
+lang: "en"
+title: "Binary search and the first true value"
+description: "A single invariant turns a search for an exact match into a search for a boundary."
+tags: ["Algorithms","Search"]
+thumbnail: "/images/search.svg"
+---
+
+Suppose a row of lamps begins with unlit bulbs and ends with lit ones. Which lamp is the first to glow? Checking a lamp in the middle tells us which half can still contain the boundary.
+
+Number the lamps from 0 to n − 1. Put an imaginary unlit lamp at −1 and a lit lamp at n. Keep two indices, left and right, whose lamps are unlit and lit respectively.
+
+While the gap exceeds one, inspect the midpoint rounded down. A lit lamp replaces right, and an unlit lamp replaces left. Each step preserves the invariant and shrinks the gap. At the end, right is the first lit index, or n if all real lamps are unlit.
+
+## A half-open search
+
+```ts title="firstTrue.ts" showLineNumbers {4-5}
+function firstTrue(values: boolean[]) {
+  let left = -1, right = values.length;
+  while (right - left > 1) {
+    const mid = Math.floor((left + right) / 2);
+    if (values[mid]) right = mid;
+    else left = mid;
+  }
+  return right;
+}
+```
+
+Each comparison reduces the gap. This takes $O(\log n)$ comparisons for $n \ge 2$.
+
+```mermaid
+flowchart TD
+  A{Gap greater than one?} -->|Yes| B{Midpoint lit?}
+  A -->|No| C[Return right]
+  B -->|Yes| D[Move right to midpoint]
+  B -->|No| E[Move left to midpoint]
+  D --> A
+  E --> A
+```

@@ -138,3 +138,19 @@ D23·D24 반영 후 단위 71건, 앱 브라우저 46건, 엔진 비교와 갤�
 - [재빌드 검사](../scripts/check-rebuild.mjs)는 글 추가·수정·제거 후 옛 태그와 이전 주소가 남지 않는지, Wikilink 경고가 있는지 확인한다. 한글 주소로 생성된 상세 HTML에 글이 있고 누락된 썸네일과 본문 이미지가 각각 경고를 남기는지 확인한다. 이 결과물은 실험 폴더의 unicode-preview에도 보관한다. 잘못된 MDX는 해당 파일을 명시하고 빌드가 실패해야 통과한다. 글이 없으면 빈 목록과 인덱스를 만들고 내부 임시 경로도 산출물에서 제외해야 한다.
 - `npm.cmd run test:e2e -- --workers=2`는 앱을 빌드하고 로컬 Chromium에서 검사한다. [추가 시나리오](../tests/e2e/integration.spec.ts)는 320px와 768px에서 8개 경로의 가로 넘침과 검색창, 조합 이벤트와 색인 요청 재시도를 검사한다. 실제 모바일 키보드와 운영체제의 입력기는 별도 확인이 필요하다.
 - 위 검색 검수 명령은 [갤러리 검사](../tests/search/gallery.spec.ts)도 실행한다. playwright-report/search/gallery.html에서 홈, 글 목록, 태그 목록, 분류 결과, 수식과 그림, 코드와 흐름도, 검색 화면을 390px·768px·1440px 및 두 테마로 볼 수 있다. 브라우저 창보다 큰 캡처는 축소 표시한다.
+
+## 10단계 발행 전 검사
+
+로컬 Windows에서 단위 71건, 합성 글 Chromium 48건, 별도 렌더링 앱 22건, 발행 폴더 2건과 재빌드 5가지 시나리오를 확인했다. 타입, 린트, 형식 검사도 통과했다. 강제 실패 명령과 빈 폴더에서의 색인 검사는 각각 예상한 이유로 종료 코드 1을 반환했다. GitHub Actions의 실패 알림과 Production 유지 여부는 별도 확인이 필요하다.
+
+PowerShell에서 아래 순서로 합성 글과 공개용 글을 나눠 확인할 수 있다. `test:e2e`는 네 예제와 해당 이미지에 맞춘 회귀 검사다. `verify:site`는 [발행 검사](../tests/site/publication.spec.ts)를 실행하고 out/을 공개용 글로 다시 만든다.
+
+```powershell
+try {
+  $env:BLOG_TEST_FIXTURES = "1"
+  npm.cmd run test:e2e -- --workers=2
+} finally {
+  $env:BLOG_TEST_FIXTURES = $null
+}
+npm.cmd run verify:site
+```

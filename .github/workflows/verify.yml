@@ -1,0 +1,58 @@
+name: Verify blog
+
+on:
+  push:
+    branches: [main, "feature/**", "fix/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      rehearsal:
+        description: "Optional failure rehearsal"
+        type: choice
+        default: normal
+        options: [normal, missing-index, failed-test]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24.15.0"
+          cache: npm
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - name: Rehearse a failing assertion
+        if: inputs.rehearsal == 'failed-test'
+        run: node -e "require('node:assert/strict').fail('T9 failed-test')"
+      - name: Check synthetic posts in Chromium
+        env:
+          BLOG_TEST_FIXTURES: "1"
+        run: npm run test:e2e -- --workers=2
+      - run: npm run test:export
+      - run: npm run test:rebuild
+      - name: Build and check the publication folder
+        run: npm run verify:site
+      - name: Rehearse a missing search index in an empty workspace
+        if: inputs.rehearsal == 'missing-index'
+        working-directory: ${{ runner.temp }}
+        run: node "$GITHUB_WORKSPACE/scripts/verify-export.mjs"
+      - name: Confirm all checks passed
+        run: echo "Verified $GITHUB_SHA. No deployment configured." >> "$GITHUB_STEP_SUMMARY"

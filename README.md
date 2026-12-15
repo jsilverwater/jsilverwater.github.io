@@ -2,7 +2,7 @@
 
 공개할 학술 기록과 일상 글을 직접 선별해 정적 사이트로 발행하고, 만드는 과정을 개발 학습 자료로 남긴다. 임시 이름은 Math & CS이며 기하학 로고를 사용한다.
 
-[5단계 디자인 검수](docs/DESIGN.md#5단계-디자인-비교)에서 승인한 C안을 적용했다. [content/posts](content/posts)의 합성 MD·MDX 네 편으로 홈, Posts, 상세 화면을 생성한다. About 본문은 비어 있다. 모든 페이지에서 본문을 검색하고 `#math`처럼 태그를 입력해 Categories로 이동할 수 있다. 문자열 검색 결과는 최신순으로 표시한다. [검색 정책](docs/DECISIONS.md#검색-정책)과 [재현 방법](docs/TESTING.md#검색-검수)을 참고한다. [콘텐츠 시스템](docs/development/SUMMARY.md#6단계-콘텐츠-시스템)에 수식, 그림, 코드와 콜아웃을 연결했다. [통합 명세서 v1.0](BLOG_SPEC_v1.0.md)이 요구사항의 기준이며 이후 승인 내역은 [결정 기록](docs/DECISIONS.md)에 남긴다. 원격 저장소와 배포 환경은 아직 연결하지 않았다.
+[5단계 디자인 검수](docs/DESIGN.md#5단계-디자인-비교)에서 승인한 C안을 적용했다. [content/posts](content/posts)의 합성 MD·MDX 네 편으로 홈, Posts, 상세 화면을 생성한다. About 본문은 비어 있다. 모든 페이지에서 본문을 검색하고 `#math`처럼 태그를 입력해 Categories로 이동할 수 있다. 문자열 검색 결과는 최신순으로 표시한다. [검색 정책](docs/DECISIONS.md#검색-정책)과 [재현 방법](docs/TESTING.md#검색-검수)을 참고한다. [콘텐츠 시스템](docs/development/SUMMARY.md#6단계-콘텐츠-시스템)에 수식, 그림, 코드와 콜아웃을 연결했다. [통합 명세서 v1.0](BLOG_SPEC_v1.0.md)이 요구사항의 기준이며 이후 승인 내역은 [결정 기록](docs/DECISIONS.md)에 남긴다. [GitHub Actions](.github/workflows/verify.yml)로 정적 빌드를 검사한다. Vercel 배포는 연결하지 않았다.
 
 ## 로컬에서 시작하기
 
@@ -36,6 +36,7 @@ npx.cmd playwright install chromium --only-shell
 | npm.cmd test | Vitest 단위 테스트 |
 | npm.cmd run build | out/에 정적 사이트 생성 |
 | npm.cmd run preview | 빌드된 파일을 http://127.0.0.1:4173 에서 확인 |
+| npm.cmd run verify:site | 공개 글 폴더로 빌드하고 목록·검색 파일·상세 경로를 검사 |
 | npm.cmd run test:e2e | 다시 빌드하고 임시 HTTP 서버에서 Chromium 검사 |
 | npm.cmd run test:export | TikZ SVG를 생성하고 MDX·Mermaid·수식 실험 앱을 tests/export/out/에 빌드해 4174 포트에서 검사 |
 
