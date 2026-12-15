@@ -13,7 +13,7 @@ export function Diagrams() {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const root = document.documentElement;
     const items = Array.from(
-      document.querySelectorAll<HTMLPreElement>(".prose pre.mermaid"),
+      document.querySelectorAll<HTMLPreElement>(".prose pre.diagram-source"),
       (pre) => {
         const image = document.createElement("img");
         image.alt = pre.textContent ?? "Mermaid";

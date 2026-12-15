@@ -29,6 +29,10 @@ test("MDX code and Mermaid follow explicit themes and browser preference", async
   await page.goto("/posts/binary-search/");
   const image = page.locator('img[src^="data:image/svg+xml"]');
   await expect(image).toBeVisible({ timeout: 15000 });
+  const source = page.locator("pre.diagram-source");
+  await expect(source).toBeHidden();
+  await expect(source).toContainText("Gap greater than one?");
+  await expect(source.locator("svg")).toHaveCount(0);
   const bg = () =>
     page
       .locator(".expressive-code pre")
@@ -73,7 +77,7 @@ test("static article keeps source and math without JavaScript", async ({
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
   try {
     await page.goto("/posts/binary-search/");
-    await expect(page.locator("pre.mermaid")).toContainText(
+    await expect(page.locator("pre.diagram-source")).toContainText(
       "Gap greater than one",
     );
     await expect(page.locator(".katex")).toHaveCount(2);

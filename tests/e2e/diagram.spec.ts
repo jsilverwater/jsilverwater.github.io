@@ -41,9 +41,9 @@ for (const format of ["md", "mdx"] as const) {
           ? "dark"
           : "default",
       });
-      await mermaid.run({ querySelector: ".mermaid" });
+      await mermaid.run({ querySelector: ".diagram-source" });
     });
-    await expect(page.locator(".mermaid svg")).toBeVisible();
-    await expect(page.locator(".mermaid svg .node")).toHaveCount(2);
+    await expect(page.locator(".diagram-source svg")).toBeVisible();
+    await expect(page.locator(".diagram-source svg .node")).toHaveCount(2);
   });
 }

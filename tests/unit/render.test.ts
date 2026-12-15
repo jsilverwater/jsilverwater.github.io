@@ -51,7 +51,7 @@ describe.each(["md", "mdx"] as const)("%s", (format) => {
     const source = "graph LR\n  A[Input & Output] --> B";
     const html = await renderFixture(format, "```mermaid\n" + source + "\n```");
     expect(html).toMatch(
-      /<pre class="mermaid">graph LR\n  A\[Input &(?:amp|#x26); Output\] --(?:>|&gt;) B<\/pre>/,
+      /<pre class="diagram-source">graph LR\n  A\[Input &(?:amp|#x26); Output\] --(?:>|&gt;) B<\/pre>/,
     );
   });
   test("keeps each fence's language, title, line numbers and selected ranges independent", async () => {

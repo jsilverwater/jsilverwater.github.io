@@ -55,7 +55,8 @@ export function extensions() {
         // Paragraph conversion trims indentation after newlines. Keep the code verbatim.
         data: {
           hName: "pre",
-          hProperties: { className: ["mermaid"] },
+          // Keep the source out of Mermaid’s automatic .mermaid scan on window load.
+          hProperties: { className: ["diagram-source"] },
           hChildren: [{ type: "text", value: node.value }],
         },
         children: [],

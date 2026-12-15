@@ -330,6 +330,10 @@ GitHub에 소스 코드를 저장하는 것과 방문자에게 보여 줄 파일
 
 [워크플로](../../.github/workflows/verify.yml)에서 upload-pages-artifact는 검사한 폴더를 작업 간에 전달할 파일로 묶는다. deploy의 needs가 verify이므로 앞선 검사에 실패하면 배포하지 않는다. main에 푸시한 경우에만 deploy-pages가 그 파일을 발행한다. 이때 재빌드가 없어 브라우저로 검사한 파일과 발행 파일이 일치한다. 실제 환경에서도 HTTPS와 경로 처리를 확인하기 위해 배포 뒤 직접 URL을 열어 본다.
 
+### Mermaid가 두 번 실행될 수 있었던 이유
+
+브라우저에서 Mermaid는 load 이벤트가 발생하면 기본적으로 .mermaid 요소를 찾아 원문을 SVG로 바꾼다. 블로그는 테마 전환을 위해 원문을 별도로 유지하고 매번 이미지로 변환한다. 자동 실행이 먼저 시작하면 블로그가 그릴 원문이 이미 사라질 수 있었다. [Markdown 처리](../../src/lib/markdown/extensions.ts)에서 원문에 diagram-source 클래스를 붙이고 [그림 컴포넌트](../../src/components/Diagrams.tsx)만 이 요소를 선택하게 했다. [회귀 검사](../../tests/e2e/articles.spec.ts)는 이미지가 보이면서 숨긴 원문에 흐름도 코드가 남아 있는지 확인한다.
+
 ## 개발 용어집
 
 | 용어 | 이 프로젝트에서의 의미 |
